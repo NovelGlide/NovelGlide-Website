@@ -62,7 +62,7 @@ describe("parseDeletionStatusReply", () => {
   it("opens the Drive steps only when data may be left behind", () => {
     function left(drive: unknown) {
       const status = deletionRequestStatusRules.parseDeletionStatusReply({status: "completed", requestedAt, completedAt, driveResult: drive});
-      return status !== null && status.kind === "completed" && status.driveDataLeft;
+      return status?.kind === "completed" && status.driveDataLeft;
     }
     assert.equal(left("no-authorization"), true);
     assert.equal(left("failed"), true);
