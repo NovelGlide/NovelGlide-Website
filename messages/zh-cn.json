@@ -1,0 +1,167 @@
+{
+  "AppHeader": {
+    "title": "随心所欲，自在阅读",
+    "subtitle": "万卷书册，尽在一掌之间。",
+    "description": "NovelGlide 是一款 EPUB 阅读器。界面简洁，体验沉浸，为你打造专属的阅读空间。"
+  },
+  "FeatureSection": {
+    "title": "核心功能",
+    "customFeatTitle": "个性化阅读设置",
+    "customFeatDescription": "自定义字体大小、行高、深色模式、页码显示等，打造专属于你的舒适阅读环境。",
+    "cloudFeatTitle": "云同步",
+    "cloudFeatDescription": "登录后，书籍、书签、高亮和收藏在每台设备上都会保持一致。",
+    "exploreFeatTitle": "支持 OPDS",
+    "exploreFeatDescription": "NovelGlide 支持 Open Publication Distribution System (OPDS) 目录。你也可以直接从 OPDS 服务器下载书籍，丰富你的书库。",
+    "collectionTitle": "收藏",
+    "collectionDescription": "创建你自己的收藏集来对书籍进行分类，并按照你想要的任何顺序排列。",
+    "bookmarkTitle": "书签",
+    "bookmarkDescription": "你可以手动保存位置或让应用自动保存，这样你就可以随时跳回到上次离开的地方。"
+  },
+  "General": {
+    "privacyPolicy": "隐私政策",
+    "termsOfUse": "使用条款",
+    "contactUs": "联系我们",
+    "offline": "当前离线",
+    "retry": "重试",
+    "cancel": "取消",
+    "close": "关闭"
+  },
+  "Blog": {
+    "title": "博客",
+    "empty": "目前还没有文章，敬请期待。",
+    "back": "返回文章列表",
+    "taggedTitle": "「{tag}」的文章",
+    "browseByTopic": "按主题浏览"
+  },
+  "Download": {
+    "nav": "下载",
+    "title": "获取 NovelGlide",
+    "subtitle": "支持 iPhone、iPad 与 Android 的免费 EPUB 阅读器。",
+    "qrHint": "用电脑看吗？扫描你手机对应的二维码。"
+  },
+  "Contact": {
+    "nameLabel": "称呼",
+    "emailLabel": "电子邮箱",
+    "optional": "选填",
+    "emailHint": "留下电子邮箱，我们才能回复你，也只会用于回复。",
+    "categoryLabel": "类别",
+    "category": {
+      "bug": "问题反馈",
+      "feature": "功能建议",
+      "account": "账号与购买"
+    },
+    "deviceTypeLabel": "操作系统",
+    "device": {
+      "apple": "iOS",
+      "android": "Android"
+    },
+    "messageLabel": "内容",
+    "messageLength": "{count, number} / {max, number}",
+    "submit": "发送",
+    "submitting": "发送中...",
+    "sentTitle": "已发送",
+    "sentBody": "感谢你的来信。",
+    "errorInvalid": "无法发送，部分字段填写有误，请检查后再试一次。",
+    "errorNetwork": "无法发送。请检查网络后再试一次。",
+    "errorUnavailable": "无法发送，请稍后再试。",
+    "unconfigured": "联系表单尚未配置，目前无法发送消息。",
+    "other": "其他"
+  },
+  "Tags": {
+    "announcement": "公告",
+    "guides": "教程指南",
+    "features": "功能介绍",
+    "getting-started": "入门",
+    "text-to-speech": "语音朗读",
+    "dictionary": "词典",
+    "cloud-sync": "云端同步",
+    "vertical-writing": "竖排",
+    "language-learning": "语言学习",
+    "privacy": "隐私"
+  },
+  "LoadingComponent": {
+    "loading": "加载中...",
+    "description": "正在为你加载内容，请稍候。"
+  },
+  "ErrorComponent": {
+    "error": "发生错误",
+    "description": "抱歉，加载内容时出现问题，请稍后重试。"
+  },
+  "Locales": {
+    "title": "语言",
+    "en": "英语",
+    "ja": "日语",
+    "zh-cn": "简体中文",
+    "zh-tw": "繁体中文"
+  },
+  "AccountDeletion": {
+    "title": "删除账号",
+    "intro": "请使用 NovelGlide 账号绑定的 Google 或 Apple 账户登录。",
+    "signInWithApple": "通过 Apple 登录",
+    "checking": "正在确认账号…",
+    "noAccount": "这个 {provider} 账户没有 NovelGlide 账号。",
+    "deleting": "这个账号正在删除，无法登录。",
+    "scope": "删除后，NovelGlide 账号和 Google 云端硬盘中的同步数据都会被永久删除，无法恢复，所有设备都会退出登录。设备上的书籍与阅读数据会保留。",
+    "errorSignIn": "登录失败",
+    "errorNetwork": "无法连接，请检查网络后再试一次。",
+    "errorUnavailable": "无法确认账号状态，请稍后再试。",
+    "errorUpdateRequired": "此页面已更新，请重新加载后再试一次。",
+    "deletingStatusLink": "点此前往使用代码查询删除进度。",
+    "renewingAppStore": "你之前通过 App Store 订阅了 Pro。请到 App Store 取消订阅，再删除账号。",
+    "renewingPlay": "你之前通过 Google Play 订阅了 Pro。请到 Google Play 取消订阅，再删除账号。",
+    "renewingUnknownStore": "Pro 订阅仍在自动续费中。请先取消订阅，再删除账号。",
+    "paymentPendingAppStore": "Pro 的续费付款还没完成。请先到 App Store 完成付款或取消订阅，再删除账号。",
+    "paymentPendingPlay": "Pro 的续费付款还没完成。请先到 Google Play 完成付款或取消订阅，再删除账号。",
+    "paymentPendingUnknownStore": "Pro 的续费付款还没完成。请先完成付款或取消订阅，再删除账号。",
+    "goToAppStore": "前往 App Store",
+    "goToPlay": "前往 Google Play",
+    "subscriptionUnknown": "尚未确认订阅状态。请稍后再试。",
+    "timing": "受理后就无法恢复，账号数据通常会在 24 小时内清除。",
+    "losesProOrCredits": "Pro 权益会立即停止，剩余点数也会一并清除。",
+    "suspendedRisk": "这个账号目前被封禁。删除账号后将无法提出申诉，并且在 {date} 之前，无法用同一个 Google 或 Apple 账户重新注册。",
+    "suspendedRiskPermanent": "这个账号已被永久封禁。删除账号后将无法提出申诉，也无法再用同一个 Google 或 Apple 账户重新注册。",
+    "acknowledge": "我了解删除后无法恢复",
+    "deleteButton": "永久删除账号",
+    "reauthenticatePrompt": "为了确认是你本人，请再登录一次。登录后就会提交删除请求。",
+    "errorWrongAccount": "请选择这个账号绑定的 Google 账户，再删除一次。",
+    "acceptedTitle": "已收到删除账号的请求",
+    "acceptedBody": "账号数据通常会在 24 小时内清除，所有设备都会退出登录。",
+    "copy": "复制",
+    "copied": "已复制",
+    "rememberCode": "在这个浏览器记住申请代码",
+    "viewResult": "查看删除结果",
+    "permanentlySuspended": "这个账号已被永久封禁，无法登录。",
+    "confirmTitle": "要删除账号吗？"
+  },
+  "AccountDeletionStatus": {
+    "title": "删除结果",
+    "loading": "正在加载删除结果…",
+    "codeHint": "申请代码显示在删除账号的受理页面上。",
+    "lookUp": "查询",
+    "processingTitle": "账号正在删除",
+    "processingBody": "通常会在受理后 24 小时内完成。",
+    "requestedAt": "申请时间：{time}",
+    "completedTitle": "账号已删除",
+    "completedAt": "完成时间：{time}",
+    "notFoundTitle": "找不到这条删除申请",
+    "failed": "无法加载删除结果，请再试一次。",
+    "offlineBody": "连上网络后将显示删除结果。",
+    "forgetOnThisDevice": "清除这台设备上的记录",
+    "driveTitle": "如果 Google 云端硬盘里还有 NovelGlide 的数据",
+    "driveNotDeleted": "账号已删除，但 Google 云端硬盘中的同步数据没有删除。",
+    "driveSteps": "你可以在电脑上打开 Google 云端硬盘，依次点击“设置”“管理应用”，找到 NovelGlide，再点击“选项”“删除隐藏的应用数据”。"
+  },
+  "Account": {
+    "title": "账号",
+    "signedOutBody": "已退出登录。",
+    "signOutFailed": "退出登录失败",
+    "signOut": "退出登录",
+    "requestCode": "申请代码",
+    "deleteFailed": "无法删除账号，请稍后再试。",
+    "notYetAvailable": "在线申请删除账号尚未开放。现在可以在 App 的“设置”→“账号”中删除账号。",
+    "signInTitle": "登录 NovelGlide",
+    "noEmail": "无电子邮箱",
+    "signInOfflineCaption": "恢复联网后即可登录。",
+    "deleteOfflineCaption": "恢复联网后即可删除账号。"
+  }
+}

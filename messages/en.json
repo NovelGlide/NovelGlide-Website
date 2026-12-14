@@ -1,0 +1,167 @@
+{
+  "AppHeader": {
+    "title": "Read Books Anywhere",
+    "subtitle": "Your Entire Library in One App.",
+    "description": "NovelGlide is an EPUB reader with a clean, immersive reading experience."
+  },
+  "FeatureSection": {
+    "title": "Features",
+    "customFeatTitle": "Customizable Reading Environment",
+    "customFeatDescription": "Adjust the font size and line height, turn dark mode on or off, and choose how page numbers are shown. Make the reading environment your own.",
+    "cloudFeatTitle": "Cloud Sync",
+    "cloudFeatDescription": "Sign in to keep your books, bookmarks, highlights and collections the same on every device.",
+    "exploreFeatTitle": "OPDS Support",
+    "exploreFeatDescription": "NovelGlide reads Open Publication Distribution System (OPDS) catalogs, so you can download books from an OPDS server straight to your bookshelf.",
+    "collectionTitle": "Collections",
+    "collectionDescription": "Create your own collections to categorize books and arrange them in any order you want.",
+    "bookmarkTitle": "Bookmarks",
+    "bookmarkDescription": "You can manually save your place with a bookmark or let the app automatically save it for you, so you can always jump back to where you left off."
+  },
+  "General": {
+    "privacyPolicy": "Privacy Policy",
+    "termsOfUse": "Terms of Use",
+    "contactUs": "Contact Us",
+    "offline": "You're offline",
+    "retry": "Try again",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "Blog": {
+    "title": "Blog",
+    "empty": "No posts yet. Check back soon.",
+    "back": "Back to blog",
+    "taggedTitle": "Posts tagged “{tag}”",
+    "browseByTopic": "Browse by topic"
+  },
+  "Download": {
+    "nav": "Download",
+    "title": "Get NovelGlide",
+    "subtitle": "A free EPUB reader for iPhone, iPad, and Android.",
+    "qrHint": "On a computer? Scan the code for your phone."
+  },
+  "Contact": {
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "optional": "Optional",
+    "emailHint": "We can only reply if you leave your email, and we use it for nothing else.",
+    "categoryLabel": "Category",
+    "category": {
+      "bug": "Bug report",
+      "feature": "Feature request",
+      "account": "Account & purchases"
+    },
+    "deviceTypeLabel": "Operating system",
+    "device": {
+      "apple": "iOS",
+      "android": "Android"
+    },
+    "messageLabel": "Message",
+    "messageLength": "{count, number} / {max, number}",
+    "submit": "Send",
+    "submitting": "Sending...",
+    "sentTitle": "Message sent",
+    "sentBody": "Thanks for your message.",
+    "errorInvalid": "Couldn't send your message. Some fields aren't filled in correctly. Check them and try again.",
+    "errorNetwork": "Couldn't send your message. Check your connection and try again.",
+    "errorUnavailable": "Couldn't send your message. Try again later.",
+    "unconfigured": "The contact form isn't set up on this site, so messages can't be sent.",
+    "other": "Other"
+  },
+  "Tags": {
+    "announcement": "Announcement",
+    "guides": "Guides",
+    "features": "Features",
+    "getting-started": "Getting Started",
+    "text-to-speech": "Text-to-Speech",
+    "dictionary": "Dictionary",
+    "cloud-sync": "Cloud Sync",
+    "vertical-writing": "Vertical Writing",
+    "language-learning": "Language Learning",
+    "privacy": "Privacy"
+  },
+  "LoadingComponent": {
+    "loading": "Loading...",
+    "description": "Please wait while we load the content for you."
+  },
+  "ErrorComponent": {
+    "error": "An error occurred",
+    "description": "Sorry, something went wrong while loading the content. Please try again later."
+  },
+  "Locales": {
+    "title": "Languages",
+    "en": "English",
+    "ja": "Japanese",
+    "zh-cn": "Simplified Chinese",
+    "zh-tw": "Traditional Chinese"
+  },
+  "AccountDeletion": {
+    "title": "Delete account",
+    "intro": "Sign in with the Google or Apple Account linked to your NovelGlide account.",
+    "signInWithApple": "Sign in with Apple",
+    "checking": "Checking your account…",
+    "noAccount": "There's no NovelGlide account linked to this {provider} Account.",
+    "deleting": "This account is being deleted, so you can't sign in to it.",
+    "scope": "Once deleted, your NovelGlide account and its sync data in Google Drive are gone for good. This can't be undone, and you'll be signed out on every device. Books and reading data on your devices will stay.",
+    "errorSignIn": "Couldn't sign in",
+    "errorNetwork": "Couldn't connect. Check your connection and try again.",
+    "errorUnavailable": "Couldn't check your account. Try again later.",
+    "errorUpdateRequired": "This page has been updated. Reload it and try again.",
+    "deletingStatusLink": "Click here to check the deletion progress with your request code.",
+    "renewingAppStore": "You subscribed to Pro through the App Store. Cancel it in the App Store, then delete your account.",
+    "renewingPlay": "You subscribed to Pro through Google Play. Cancel it in Google Play, then delete your account.",
+    "renewingUnknownStore": "Your Pro subscription is still set to renew. Cancel it first, then delete your account.",
+    "paymentPendingAppStore": "Your Pro renewal payment isn't complete yet. Complete the payment or cancel your subscription in the App Store first, then delete your account.",
+    "paymentPendingPlay": "Your Pro renewal payment isn't complete yet. Complete the payment or cancel your subscription in Google Play first, then delete your account.",
+    "paymentPendingUnknownStore": "Your Pro renewal payment isn't complete yet. Complete the payment or cancel your subscription first, then delete your account.",
+    "goToAppStore": "Go to the App Store",
+    "goToPlay": "Go to Google Play",
+    "subscriptionUnknown": "We couldn't confirm your subscription status yet. Try again later.",
+    "timing": "Once the request is received, it can't be undone. Your account data is usually cleared within 24 hours.",
+    "losesProOrCredits": "Pro ends right away, and any credits left are cleared.",
+    "suspendedRisk": "This account is suspended. Once it's deleted, you can't appeal, and you can't sign up again with the same Google or Apple Account until {date}.",
+    "suspendedRiskPermanent": "This account is permanently suspended. Once it's deleted, you can't appeal or sign up again with the same Google or Apple Account.",
+    "acknowledge": "I understand this can't be undone",
+    "deleteButton": "Delete account permanently",
+    "reauthenticatePrompt": "To confirm it's you, sign in again. Your deletion request will be sent once you do.",
+    "errorWrongAccount": "Choose the Google Account linked to this account, then try deleting again.",
+    "acceptedTitle": "We've received your request to delete your account",
+    "acceptedBody": "Your account data is usually cleared within 24 hours, and you'll be signed out on all devices.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "rememberCode": "Remember the request code in this browser",
+    "viewResult": "View deletion status",
+    "permanentlySuspended": "This account has been permanently suspended, so you can't sign in to it.",
+    "confirmTitle": "Delete account?"
+  },
+  "AccountDeletionStatus": {
+    "title": "Account deletion status",
+    "loading": "Loading deletion status…",
+    "codeHint": "Your request code is on the screen shown when your deletion request was received.",
+    "lookUp": "Check",
+    "processingTitle": "Your account is being deleted",
+    "processingBody": "This is usually done within 24 hours of your request.",
+    "requestedAt": "Requested: {time}",
+    "completedTitle": "Your account has been deleted",
+    "completedAt": "Completed: {time}",
+    "notFoundTitle": "We couldn't find this deletion request",
+    "failed": "Couldn't load the deletion status. Try again.",
+    "offlineBody": "The deletion status will appear once you're back online.",
+    "forgetOnThisDevice": "Clear the record on this device",
+    "driveTitle": "If NovelGlide data is still in your Google Drive",
+    "driveNotDeleted": "Your account has been deleted, but its sync data in Google Drive wasn't.",
+    "driveSteps": "On a computer, open Google Drive, go to Settings, then Manage apps, find NovelGlide, and choose Options, then Delete hidden app data."
+  },
+  "Account": {
+    "title": "Account",
+    "signedOutBody": "You’re signed out.",
+    "signOutFailed": "Couldn't sign out",
+    "signOut": "Sign out",
+    "requestCode": "Request code",
+    "deleteFailed": "Couldn't delete your account. Try again later.",
+    "notYetAvailable": "You can't request deletion here yet. For now, delete your account in the app under Settings > Account.",
+    "signInTitle": "Sign in to NovelGlide",
+    "noEmail": "No email address",
+    "signInOfflineCaption": "You can sign in once you're back online.",
+    "deleteOfflineCaption": "You can delete your account once you're back online."
+  }
+}

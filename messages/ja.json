@@ -1,0 +1,167 @@
+{
+  "AppHeader": {
+    "title": "いつでも、どこでも、自由に読書",
+    "subtitle": "無数の本を、手のひらの中に。",
+    "description": "NovelGlideは、シンプルで没入感のあるEPUBリーダーです。あなただけの読書体験をお届けします。"
+  },
+  "FeatureSection": {
+    "title": "主な機能",
+    "customFeatTitle": "読書環境のカスタマイズ",
+    "customFeatDescription": "文字サイズ、行間、ダークモードの切り替え、ページ表示方法などを自由に設定。あなただけの最適な読書環境を作り出せます。",
+    "cloudFeatTitle": "クラウド同期",
+    "cloudFeatDescription": "サインインすると、本・しおり・ハイライト・コレクションがどの端末でもそろいます。",
+    "exploreFeatTitle": "OPDSに対応",
+    "exploreFeatDescription": "NovelGlideは、Open Publication Distribution System (OPDS) カタログに対応しています。OPDSサーバーから直接本をダウンロードし、本棚に追加できます。",
+    "collectionTitle": "コレクション",
+    "collectionDescription": "本を分類して好きな順に並べ替えられる、あなただけのコレクションを作りましょう。",
+    "bookmarkTitle": "ブックマーク",
+    "bookmarkDescription": "手動でブックマークしたり、アプリに自動で保存させたりすることで、いつでも中断した場所に戻ることができます。"
+  },
+  "General": {
+    "privacyPolicy": "プライバシーポリシー",
+    "termsOfUse": "利用規約",
+    "contactUs": "お問い合わせ",
+    "offline": "現在オフラインです",
+    "retry": "もう一度お試しください",
+    "cancel": "キャンセル",
+    "close": "閉じる"
+  },
+  "Blog": {
+    "title": "ブログ",
+    "empty": "まだ記事がありません。近日公開予定です。",
+    "back": "ブログ一覧へ戻る",
+    "taggedTitle": "「{tag}」の記事",
+    "browseByTopic": "トピックで探す"
+  },
+  "Download": {
+    "nav": "ダウンロード",
+    "title": "NovelGlide を入手",
+    "subtitle": "iPhone・iPad・Android 対応の無料 EPUB リーダー。",
+    "qrHint": "パソコンで見ていますか？お使いのスマホ向けのコードをスキャンしてください。"
+  },
+  "Contact": {
+    "nameLabel": "お名前",
+    "emailLabel": "メールアドレス",
+    "optional": "任意",
+    "emailHint": "メールアドレスをご入力いただいた場合のみ返信できます。返信以外には使用しません。",
+    "categoryLabel": "お問い合わせの種類",
+    "category": {
+      "bug": "不具合の報告",
+      "feature": "機能のご要望",
+      "account": "アカウント・ご購入について"
+    },
+    "deviceTypeLabel": "ご利用のOS",
+    "device": {
+      "apple": "iOS",
+      "android": "Android"
+    },
+    "messageLabel": "お問い合わせ内容",
+    "messageLength": "{count, number} / {max, number}",
+    "submit": "送信",
+    "submitting": "送信中...",
+    "sentTitle": "送信しました",
+    "sentBody": "お問い合わせありがとうございます。",
+    "errorInvalid": "送信できませんでした。入力内容に誤りがあるため、確認してもう一度お試しください。",
+    "errorNetwork": "送信できませんでした。接続を確認してもう一度お試しください。",
+    "errorUnavailable": "送信できませんでした。しばらくしてからもう一度お試しください。",
+    "unconfigured": "お問い合わせフォームが設定されていないため、現在は送信できません。",
+    "other": "その他"
+  },
+  "Tags": {
+    "announcement": "お知らせ",
+    "guides": "ガイド",
+    "features": "機能",
+    "getting-started": "はじめに",
+    "text-to-speech": "読み上げ",
+    "dictionary": "辞書",
+    "cloud-sync": "クラウド同期",
+    "vertical-writing": "縦書き",
+    "language-learning": "語学学習",
+    "privacy": "プライバシー"
+  },
+  "LoadingComponent": {
+    "loading": "読み込み中...",
+    "description": "コンテンツを読み込んでいます。しばらくお待ちください。"
+  },
+  "ErrorComponent": {
+    "error": "エラーが発生しました",
+    "description": "申し訳ございません。コンテンツの読み込み中に問題が発生しました。時間をおいて再度お試しください。"
+  },
+  "Locales": {
+    "title": "言語",
+    "en": "英語",
+    "ja": "日本語",
+    "zh-cn": "中国語（簡体字）",
+    "zh-tw": "中国語（繁体字）"
+  },
+  "AccountDeletion": {
+    "title": "アカウントを削除",
+    "intro": "NovelGlide アカウントに連携している Google または Apple アカウントでサインインしてください。",
+    "signInWithApple": "Appleでサインイン",
+    "checking": "アカウントを確認しています…",
+    "noAccount": "この {provider} アカウントに連携している NovelGlide アカウントが見つかりませんでした。",
+    "deleting": "このアカウントは削除手続き中のため、サインインいただけません。",
+    "scope": "削除すると、NovelGlide アカウントと Google ドライブ内の同期データは完全に削除され、元に戻すことはできません。すべての端末からサインアウトされます。端末内の本や読書データはそのまま残ります。",
+    "errorSignIn": "サインインできませんでした",
+    "errorNetwork": "接続できませんでした。ネットワーク接続をご確認のうえ、もう一度お試しください。",
+    "errorUnavailable": "アカウントを確認できませんでした。しばらくしてからもう一度お試しください。",
+    "errorUpdateRequired": "このページは更新されています。再読み込みしてから、もう一度お試しください。",
+    "deletingStatusLink": "こちらから申請コードで削除の進捗をご確認いただけます。",
+    "renewingAppStore": "Pro は App Store でご契約いただいています。先に App Store で解約してから、アカウントを削除してください。",
+    "renewingPlay": "Pro は Google Play でご契約いただいています。先に Google Play で解約してから、アカウントを削除してください。",
+    "renewingUnknownStore": "Pro の自動更新が有効になっています。先に解約してから、アカウントを削除してください。",
+    "paymentPendingAppStore": "Pro の更新のお支払いがまだ完了していません。先に App Store でお支払いを完了するか解約してから、アカウントを削除してください。",
+    "paymentPendingPlay": "Pro の更新のお支払いがまだ完了していません。先に Google Play でお支払いを完了するか解約してから、アカウントを削除してください。",
+    "paymentPendingUnknownStore": "Pro の更新のお支払いがまだ完了していません。先にお支払いを完了するか解約してから、アカウントを削除してください。",
+    "goToAppStore": "App Store へ移動",
+    "goToPlay": "Google Play へ移動",
+    "subscriptionUnknown": "サブスクリプションの状態を確認できませんでした。しばらくしてからもう一度お試しください。",
+    "timing": "受付後は取り消すことができません。アカウントのデータは通常、24 時間以内に消去されます。",
+    "losesProOrCredits": "Pro はすぐにご利用いただけなくなり、残りのポイントも消去されます。",
+    "suspendedRisk": "このアカウントは現在、利用停止中です。アカウントを削除すると、異議申し立てができなくなります。また、{date}までは同じ Google または Apple アカウントで再登録いただけません。",
+    "suspendedRiskPermanent": "このアカウントは無期限の利用停止中です。アカウントを削除すると、異議申し立てができなくなり、同じ Google または Apple アカウントで再登録いただくこともできません。",
+    "acknowledge": "削除すると元に戻せないことを理解しました",
+    "deleteButton": "アカウントを完全に削除",
+    "reauthenticatePrompt": "ご本人確認のため、もう一度サインインしてください。サインインすると削除リクエストが送信されます。",
+    "errorWrongAccount": "このアカウントに連携している Google アカウントを選択して、もう一度削除をお試しください。",
+    "acceptedTitle": "アカウント削除のリクエストを受け付けました",
+    "acceptedBody": "アカウントのデータは通常、24 時間以内に消去され、すべての端末からサインアウトされます。",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "rememberCode": "このブラウザに申請コードを保存",
+    "viewResult": "削除結果を確認",
+    "permanentlySuspended": "このアカウントは無期限の利用停止中のため、サインインいただけません。",
+    "confirmTitle": "アカウントを削除しますか？"
+  },
+  "AccountDeletionStatus": {
+    "title": "削除結果",
+    "loading": "削除結果を読み込んでいます…",
+    "codeHint": "申請コードは、アカウント削除の受付画面に表示されています。",
+    "lookUp": "確認",
+    "processingTitle": "アカウントを削除しています",
+    "processingBody": "通常、受付から 24 時間以内に完了します。",
+    "requestedAt": "申請日時：{time}",
+    "completedTitle": "アカウントを削除しました",
+    "completedAt": "完了日時：{time}",
+    "notFoundTitle": "この削除申請は見つかりませんでした",
+    "failed": "削除結果を読み込めませんでした。もう一度お試しください。",
+    "offlineBody": "インターネットに接続すると、削除結果が表示されます。",
+    "forgetOnThisDevice": "この端末の記録を消去",
+    "driveTitle": "Google ドライブに NovelGlide のデータが残っている場合",
+    "driveNotDeleted": "アカウントは削除されましたが、Google ドライブの同期データは削除されていません。",
+    "driveSteps": "パソコンで Google ドライブを開き、「設定」→「アプリの管理」で NovelGlide を探して、「オプション」→「隠しアプリデータを削除」を選択してください。"
+  },
+  "Account": {
+    "title": "アカウント",
+    "signedOutBody": "サインアウトしました。",
+    "signOutFailed": "サインアウトできませんでした",
+    "signOut": "サインアウト",
+    "requestCode": "申請コード",
+    "deleteFailed": "アカウントを削除できませんでした。しばらくしてからもう一度お試しください。",
+    "notYetAvailable": "こちらからのアカウント削除の申請は、まだご利用いただけません。現在はアプリの「設定」→「アカウント」から削除いただけます。",
+    "signInTitle": "NovelGlide にサインイン",
+    "noEmail": "メールアドレスなし",
+    "signInOfflineCaption": "オンラインに戻るとサインインいただけます。",
+    "deleteOfflineCaption": "オンラインに戻るとアカウントを削除いただけます。"
+  }
+}

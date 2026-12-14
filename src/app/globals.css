@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/* The app's light colour scheme, so the site looks like the app. Each name is a
+   Material 3 colour role: bg-surface-container, text-on-surface-variant, … */
+@theme {
+  --color-primary: #55615d;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d7e4df;
+  --color-on-primary-container: #3e4a46;
+  --color-secondary: #5b5f5d;
+  --color-secondary-container: #e1e5e2;
+  --color-on-secondary-container: #454a48;
+  --color-surface: #fbf9f8;
+  --color-on-surface: #1b1c1b;
+  --color-on-surface-variant: #434846;
+  --color-outline: #737876;
+  --color-outline-variant: #c3c8c5;
+  --color-surface-container-low: #f6f3f2;
+  --color-surface-container: #f0edec;
+  --color-surface-container-high: #eae8e6;
+  --color-surface-container-highest: #e4e2e1;
+  --color-inverse-surface: #303030;
+  --color-on-inverse-surface: #f1efed;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #410002;
+  --color-warning-container: #ffdf9e;
+  --color-on-warning-container: #5a4200;
+  /* The app's rounded UI fonts, per language (lib/core/ui_font): Varela Round
+     for Latin, Chiron GoRound for Chinese, Zen Maru Gothic for Japanese. The
+     layout sets --font-ui-chain in that language's order. */
+  --font-sans: var(--font-ui-chain), ui-rounded, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Every control shows the hand cursor while it takes a click and the arrow while
+   it does not. Tailwind's reset leaves buttons at the arrow, and a disabled
+   button would show the text cursor over its words in Safari. Buttons' words
+   can't be selected, enabled or not. Google's sign-in button sits in Google's
+   own frame, which draws its own cursor. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label:has(> input[type="checkbox"]:not(:disabled)),
+  label:has(> input[type="radio"]:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  label:has(> input:disabled) {
+    cursor: default;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  display: block;
+  margin:15px auto;
+  position: relative;
+  color: var(--color-primary);
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+.loader::after,
+.loader::before {
+  content: '';  
+  box-sizing: border-box;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 50%;
+  left: 50%;
+  transform: scale(0.5) translate(0, 0);
+  background-color: var(--color-primary-container);
+  border-radius: 50%;
+  animation: animloader 1s infinite ease-in-out;
+}
+.loader::before {
+  background-color: var(--color-primary);
+  transform: scale(0.5) translate(-48px, -48px);
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+} 
+@keyframes animloader {
+  50% {
+    transform: scale(1) translate(-50%, -50%);
+  }
+}

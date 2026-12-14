@@ -1,0 +1,167 @@
+{
+  "AppHeader": {
+    "title": "閱讀，隨心所欲",
+    "subtitle": "匯集萬千書卷，盡在一方天地。",
+    "description": "NovelGlide 是一款 EPUB 閱讀器。簡約而沉浸，你的專屬閱讀體驗。"
+  },
+  "FeatureSection": {
+    "title": "特色功能",
+    "customFeatTitle": "個人化的閱讀環境",
+    "customFeatDescription": "你可以自訂文字大小、行高、開關深色模式、調整頁碼顯示方式。打造屬於自己的閱讀環境。",
+    "cloudFeatTitle": "雲端同步",
+    "cloudFeatDescription": "登入後，書、書籤、標記和收藏在每台裝置上都一致。",
+    "exploreFeatTitle": "支援 OPDS",
+    "exploreFeatDescription": "NovelGlide 支援 Open Publication Distribution System（OPDS）目錄，可以從 OPDS 伺服器直接下載書到書櫃。",
+    "collectionTitle": "收藏",
+    "collectionDescription": "建立自己的收藏，把書分類，並依你喜歡的順序排列。",
+    "bookmarkTitle": "書籤",
+    "bookmarkDescription": "你可以自己插入書籤，也可以讓 App 自動記下，隨時回到上次讀到的地方。"
+  },
+  "General": {
+    "privacyPolicy": "隱私權政策",
+    "termsOfUse": "使用條款",
+    "contactUs": "聯絡我們",
+    "offline": "目前離線",
+    "retry": "重試",
+    "cancel": "取消",
+    "close": "關閉"
+  },
+  "Blog": {
+    "title": "部落格",
+    "empty": "目前還沒有文章，敬請期待。",
+    "back": "回到文章列表",
+    "taggedTitle": "「{tag}」的文章",
+    "browseByTopic": "依主題瀏覽"
+  },
+  "Download": {
+    "nav": "下載",
+    "title": "取得 NovelGlide",
+    "subtitle": "支援 iPhone、iPad 與 Android 的免費 EPUB 閱讀器。",
+    "qrHint": "用電腦看嗎？掃描你手機對應的 QR code。"
+  },
+  "Contact": {
+    "nameLabel": "稱呼",
+    "emailLabel": "電子郵件",
+    "optional": "選填",
+    "emailHint": "留下電子郵件，我們才能回覆你，也只會用於回覆。",
+    "categoryLabel": "類別",
+    "category": {
+      "bug": "問題回報",
+      "feature": "功能建議",
+      "account": "帳號與購買"
+    },
+    "deviceTypeLabel": "作業系統",
+    "device": {
+      "apple": "iOS",
+      "android": "Android"
+    },
+    "messageLabel": "內容",
+    "messageLength": "{count, number} / {max, number}",
+    "submit": "送出",
+    "submitting": "傳送中...",
+    "sentTitle": "已送出",
+    "sentBody": "感謝你的來信。",
+    "errorInvalid": "無法送出，部分欄位填寫有誤，請檢查後再試一次。",
+    "errorNetwork": "無法送出。請檢查網路後再試一次。",
+    "errorUnavailable": "無法送出，請稍後再試。",
+    "unconfigured": "聯絡表單尚未設定，目前無法送出訊息。",
+    "other": "其他"
+  },
+  "Tags": {
+    "announcement": "公告",
+    "guides": "教學指南",
+    "features": "功能介紹",
+    "getting-started": "入門",
+    "text-to-speech": "語音朗讀",
+    "dictionary": "字典",
+    "cloud-sync": "雲端同步",
+    "vertical-writing": "直書",
+    "language-learning": "語言學習",
+    "privacy": "隱私"
+  },
+  "LoadingComponent": {
+    "loading": "載入中...",
+    "description": "正在為你載入內容，請稍候。"
+  },
+  "ErrorComponent": {
+    "error": "發生錯誤",
+    "description": "抱歉，載入內容時發生問題，請稍後再試。"
+  },
+  "Locales": {
+    "title": "語言",
+    "en": "英文",
+    "ja": "日文",
+    "zh-cn": "簡體中文",
+    "zh-tw": "繁體中文"
+  },
+  "AccountDeletion": {
+    "title": "刪除帳號",
+    "intro": "請使用 NovelGlide 帳號綁定的 Google 或 Apple 帳戶登入。",
+    "signInWithApple": "透過 Apple 登入",
+    "checking": "正在確認帳號…",
+    "noAccount": "這個 {provider} 帳戶沒有 NovelGlide 帳號。",
+    "deleting": "這個帳號正在刪除，無法登入。",
+    "scope": "刪除後，NovelGlide 帳號和 Google 雲端硬碟裡的同步資料都會永久刪除，無法復原，所有裝置都會登出。裝置上的書籍與閱讀資料會保留。",
+    "errorSignIn": "登入失敗",
+    "errorNetwork": "無法連線，請確認網路後再試一次。",
+    "errorUnavailable": "無法確認帳號狀態，請稍後再試。",
+    "errorUpdateRequired": "這個頁面已更新，請重新整理後再試一次。",
+    "deletingStatusLink": "點此前往使用代號查詢刪除進度。",
+    "renewingAppStore": "你先前透過 App Store 訂閱 Pro。請到 App Store 取消訂閱，再刪除帳號。",
+    "renewingPlay": "你先前透過 Google Play 訂閱 Pro。請到 Google Play 取消訂閱，再刪除帳號。",
+    "renewingUnknownStore": "Pro 訂閱仍在自動續訂中。請先取消訂閱，再刪除帳號。",
+    "paymentPendingAppStore": "Pro 的續訂付款還沒完成。請先到 App Store 完成付款或取消訂閱，再刪除帳號。",
+    "paymentPendingPlay": "Pro 的續訂付款還沒完成。請先到 Google Play 完成付款或取消訂閱，再刪除帳號。",
+    "paymentPendingUnknownStore": "Pro 的續訂付款還沒完成。請先完成付款或取消訂閱，再刪除帳號。",
+    "goToAppStore": "前往 App Store",
+    "goToPlay": "前往 Google Play",
+    "subscriptionUnknown": "尚未確認訂閱狀態。請稍後再試。",
+    "timing": "受理後就無法復原，帳號資料通常會在 24 小時內清除。",
+    "losesProOrCredits": "Pro 權益會立即停止，剩餘點數也會一併清除。",
+    "suspendedRisk": "這個帳號目前停權中。刪除帳號後就無法提出申訴，而且在 {date} 之前，無法用同一個 Google 或 Apple 帳戶重新註冊。",
+    "suspendedRiskPermanent": "這個帳號已被永久停權。刪除帳號後就無法提出申訴，也無法再用同一個 Google 或 Apple 帳戶重新註冊。",
+    "acknowledge": "我了解刪除後無法復原",
+    "deleteButton": "永久刪除帳號",
+    "reauthenticatePrompt": "為了確認是你本人，請再登入一次。登入後就會送出刪除請求。",
+    "errorWrongAccount": "請選擇這個帳號綁定的 Google 帳戶，再刪除一次。",
+    "acceptedTitle": "已收到刪除帳號的請求",
+    "acceptedBody": "帳號資料通常會在 24 小時內清除，所有裝置都會登出。",
+    "copy": "複製",
+    "copied": "已複製",
+    "rememberCode": "在這個瀏覽器記住申請代號",
+    "viewResult": "查看刪除結果",
+    "permanentlySuspended": "這個帳號已被永久停權，無法登入。",
+    "confirmTitle": "要刪除帳號嗎？"
+  },
+  "AccountDeletionStatus": {
+    "title": "刪除結果",
+    "loading": "正在載入刪除結果…",
+    "codeHint": "申請代號顯示在刪除帳號的受理畫面上。",
+    "lookUp": "查詢",
+    "processingTitle": "帳號正在刪除",
+    "processingBody": "通常會在受理後 24 小時內完成。",
+    "requestedAt": "申請時間：{time}",
+    "completedTitle": "帳號已刪除",
+    "completedAt": "完成時間：{time}",
+    "notFoundTitle": "找不到這筆刪除申請",
+    "failed": "無法載入刪除結果，請再試一次。",
+    "offlineBody": "連上網路後將顯示刪除結果。",
+    "forgetOnThisDevice": "清除這台裝置上的紀錄",
+    "driveTitle": "如果 Google 雲端硬碟裡還有 NovelGlide 的資料",
+    "driveNotDeleted": "帳號已刪除，但 Google 雲端硬碟裡的同步資料沒有刪除。",
+    "driveSteps": "你可以在電腦上開啟 Google 雲端硬碟，依序點選「設定」、「管理應用程式」，找到 NovelGlide，再點選「選項」、「刪除隱藏的應用程式資料」。"
+  },
+  "Account": {
+    "title": "帳號",
+    "signedOutBody": "已登出。",
+    "signOutFailed": "登出失敗",
+    "signOut": "登出",
+    "requestCode": "申請代號",
+    "deleteFailed": "無法刪除帳號，請稍後再試。",
+    "notYetAvailable": "線上申請刪除帳號尚未開放。現在可以在 App 的「設定」→「帳號」刪除帳號。",
+    "signInTitle": "登入 NovelGlide",
+    "noEmail": "無電子郵件",
+    "signInOfflineCaption": "恢復連線後就能登入。",
+    "deleteOfflineCaption": "恢復連線後就能刪除帳號。"
+  }
+}
