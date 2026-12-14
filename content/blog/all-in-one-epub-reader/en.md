@@ -18,7 +18,7 @@ This post goes through read-aloud, the dictionary, sync, and the reader itself, 
 Open an EPUB, tap read-aloud, and NovelGlide reads the book using your device's built-in voices.
 
 - Read-aloud with your device's voices is free, with no per-minute cap and no subscription. Apps like Speechify and ReadLoudly usually limit free listening to a few minutes, or ask for a monthly fee.
-- Once it starts, it turns pages and moves on to the next chapter by itself, all the way to the end. You can set the reading speed and pick the voice.
+- Once it starts, it turns pages and moves on to the next chapter by itself, all the way to the end. You can set the speed, pitch, and volume, and pick the voice.
 
 The voices come from your operating system's text-to-speech, so the quality depends on your device, but there's nothing to pay and nothing to install.
 
@@ -51,6 +51,8 @@ What syncs between your devices:
 
 Some of this is stored in Drive's hidden app data area, so it's a backup, not a folder of EPUBs you can browse in the Drive app. App settings like theme and font are per device for now, and don't sync.
 
+If your phone is short on space, you can "Free up local space" once a book is uploaded, and download it again when you want to read it. The sync settings page also shows how many books and collections are in the cloud and how much of your Google Drive they use.
+
 ## On your phone and your tablet
 
 NovelGlide runs on [iPhone and iPad](https://apps.apple.com/tw/app/novelglide/id6748090356) and [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den). With sync on, you can read part of a chapter on your phone, open the book on your tablet, and your position, highlights, and library are already there.
@@ -59,11 +61,19 @@ NovelGlide runs on [iPhone and iPad](https://apps.apple.com/tw/app/novelglide/id
 
 ![The reader](/blog/all-in-one-epub-reader/reader-en.png)
 
-- **Paginated reading** with adjustable typography, and **automatic hyphenation** you can turn on for tidier justified text (English, German, French, Dutch, Spanish).
+- **Paginated reading**, with sliders for font size and line height, and **automatic hyphenation** you can turn on for tidier justified text (English, German, French, Dutch, Spanish).
 - **Vertical writing (縦書き / vertical-rl)**: Japanese EPUBs often use it, and many readers lay it out wrong. NovelGlide handles it.
 - **Fixed-layout books**: manga, comics, and picture books in fixed-layout EPUB open and turn pages too, and on a tablet in landscape you can show two pages side by side. Their font size and line height are set by the book, so you can't change them.
 - **Highlights** you can add, edit, and come back to.
-- **Whole-book search**: search the entire book, not just the current chapter.
+- **Whole-book search**: search the entire book, or just the current chapter.
+- Turn pages by swiping or by tapping either side of the screen. The page indicator can show page numbers, a percentage, or a progress bar, or you can hide it.
+- Dark mode can follow your system setting, or you can switch it yourself.
+
+## Finding books in the app
+
+NovelGlide supports OPDS, a catalog format for ebooks. "Explore" comes with [Project Gutenberg](https://www.gutenberg.org/) (over 70,000 public domain books, with separate Chinese and Japanese catalogs) and [ManyBooks](https://manybooks.net/) built in. You can browse the catalogs, see covers and descriptions, search by keyword, and download a book straight into your library.
+
+If you use other OPDS catalogs, you can add them yourself, including ones that need a username and password. In "Manage Sources" you can reorder your sources and hide built-in ones you don't use.
 
 ## Cost and privacy
 
