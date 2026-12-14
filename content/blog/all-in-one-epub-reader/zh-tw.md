@@ -18,7 +18,7 @@ NovelGlide 是我開發的免費 EPUB 閱讀器，想把這些事放在同一個
 開啟一本 EPUB，按下朗讀，NovelGlide 會用手機內建的語音把書念出來。
 
 - 用裝置內建語音朗讀是免費的，沒有分鐘數限制，也不用訂閱。Speechify、ReadLoudly 這類 App 的免費額度常常只有幾分鐘，或是要付月費才能繼續聽。
-- 按下開始後會自動翻頁、自動接下一章，一路念到最後。朗讀速度和語音都可以自己調整。
+- 按下開始後會自動翻頁、自動接下一章，一路念到最後。語速、音調、音量和語音都可以自己調整。
 
 語音是作業系統內建的文字轉語音，音質會因裝置而不同，但不用付費，也不用另外安裝。
 
@@ -51,6 +51,8 @@ NovelGlide 把資料備份到你自己的 Google Drive 帳號，用的是你自�
 
 一部分資料存在 Google Drive 給 App 專用的隱藏區域，所以它是一份備份，不是可以在 Drive App 裡逐本瀏覽的 EPUB 資料夾。佈景主題、字型這類 App 設定目前是每台裝置各自設定的，不會同步。
 
+手機空間不夠的話，書上傳到雲端之後可以「釋放本機空間」，要讀的時候再下載回來。雲端同步的設定頁面也看得到雲端上存了幾本書、幾個收藏，以及 Google Drive 用了多少空間。
+
 ## 手機和平板都能用
 
 NovelGlide 支援 [iPhone 與 iPad](https://apps.apple.com/tw/app/novelglide/id6748090356) 和 [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-tw)。搭配上面的同步，在手機讀到一半，換到平板開啟，進度、標記和書庫都會在。
@@ -59,11 +61,19 @@ NovelGlide 支援 [iPhone 與 iPad](https://apps.apple.com/tw/app/novelglide/id6
 
 ![直書的閱讀畫面](/blog/all-in-one-epub-reader/reader_vertical-zh-tw.png)
 
-- **分頁閱讀**，排版可以自己調整。可以開關**自動斷字**，讓左右對齊的文字比較整齊（支援英文、德文、法文、荷蘭文、西班牙文）。
+- **分頁閱讀**，字型大小和行高可以用滑桿調整。可以開關**自動斷字**，讓左右對齊的文字比較整齊（支援英文、德文、法文、荷蘭文、西班牙文）。
 - **直書（vertical-rl）**：日文 EPUB 常用直書，很多閱讀器在這裡會排錯，NovelGlide 有特別處理。
 - **固定版面的書**：漫畫、繪本這類固定版面的 EPUB 也能開啟、翻頁，平板橫放時可以雙頁並排。字型大小和行高由書本身決定，無法調整。
 - **螢光筆標記**可以新增、編輯，之後也能回頭查看。
-- **整本搜尋**：搜尋整本書，不只是目前這一章。
+- **整本搜尋**：可以搜尋整本書，也可以只搜尋目前這一章。
+- 翻頁可以左右滑動，也可以輕觸螢幕兩側。頁碼可以顯示成頁數、百分比或進度條，不需要的話也能隱藏。
+- 深色模式可以跟著系統設定，也可以自己切換。
+
+## 在 App 裡找書
+
+NovelGlide 支援 OPDS，這是電子書用的線上書目格式。「探索」裡內建了 [Project Gutenberg](https://www.gutenberg.org/)（超過七萬本公版書，另外有中文和日文的書目）和 [ManyBooks](https://manybooks.net/)，可以瀏覽書目、看封面和簡介，也可以用關鍵字搜尋，想讀的書直接下載到書庫。
+
+如果你有常用的 OPDS 書庫，也可以自己新增，需要帳號密碼的書庫也能登入。在「管理來源」裡可以調整書源的順序，用不到的內建書源也可以隱藏。
 
 ## 費用與隱私
 
