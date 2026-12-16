@@ -96,18 +96,6 @@ const eslintConfig = [
     },
   },
   {
-    // Firebase App Check and Google Analytics read their switches from
-    // `window` (the App Check debug token, GA's `ga-disable-<id>` opt-out), so
-    // these two files may write to it. Module-level `let` stays banned.
-    files: [
-      "src/data/firebase_client_data.ts",
-      "src/presentation/app_components/google_analytics.tsx",
-    ],
-    rules: {
-      "@kai-tw/no-global-variable": ["error", { globalObjectWrites: false }],
-    },
-  },
-  {
     // node:test's `test()` returns a promise that the runner collects, so a
     // call that is not awaited is how a test file is written. A test file's
     // small helpers (a request builder, a stub) sit beside the tests that use

@@ -49,16 +49,18 @@ export default class DeletionStatusData {
   rememberCode(code: string): void {
     try {
       window.localStorage.setItem(REMEMBERED_CODE_KEY, code);
-    } catch {
+    } catch (error) {
       // Not remembered; the receipt still shows the code and its link.
+      console.warn("The request code could not be remembered", error);
     }
   }
 
   forgetCode(): void {
     try {
       window.localStorage.removeItem(REMEMBERED_CODE_KEY);
-    } catch {
+    } catch (error) {
       // Nothing stored that we could reach.
+      console.warn("The remembered request code could not be cleared", error);
     }
   }
 }

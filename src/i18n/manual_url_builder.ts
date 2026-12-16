@@ -1,4 +1,4 @@
-export class LocaleUtils {
+export class ManualUrlBuilder {
   mapToResourceLocale(locale: string): string {
     switch (locale) {
       case 'zh-tw':

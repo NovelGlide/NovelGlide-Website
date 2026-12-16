@@ -98,15 +98,17 @@ export default class RemoteConfigDataSource {
         throw error;
       });
       ready = await this.setup;
-    } catch (_error) {
+    } catch (error) {
       // The SDK or the app failed to load: `setup` is already cleared so the
       // next call tries again, and this read gets what an earlier fetch activated, or null.
+      console.warn("Remote Config could not be set up", error);
       return;
     }
     try {
       await ready.sdk.fetchAndActivate(ready.remoteConfig);
-    } catch {
+    } catch (error) {
       // Offline or blocked: a value activated earlier still counts.
+      console.warn("Remote Config could not be fetched", error);
     }
   }
 
@@ -162,8 +164,9 @@ export default class RemoteConfigDataSource {
   private async activateAsync(sdk: RemoteConfigSdk, remoteConfig: RemoteConfig, updatedKeys: ReadonlySet<string>): Promise<void> {
     try {
       await sdk.activate(remoteConfig);
-    } catch (_error) {
+    } catch (error) {
       // The old values stay active; the change reaches the page on its next read.
+      console.warn("Remote Config could not activate an update", error);
       return;
     }
     for (const listener of [...this.listeners]) {
