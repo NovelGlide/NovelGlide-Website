@@ -98,13 +98,13 @@ const eslintConfig = [
   {
     // Firebase App Check and Google Analytics read their switches from
     // `window` (the App Check debug token, GA's `ga-disable-<id>` opt-out), so
-    // these two files must write a global there.
+    // these two files may write to it. Module-level `let` stays banned.
     files: [
       "src/data/firebase_client_data.ts",
       "src/presentation/app_components/google_analytics.tsx",
     ],
     rules: {
-      "@kai-tw/no-global-variable": "off",
+      "@kai-tw/no-global-variable": ["error", { globalObjectWrites: false }],
     },
   },
   {
