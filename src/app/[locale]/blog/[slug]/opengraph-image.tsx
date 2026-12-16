@@ -33,7 +33,7 @@ class OgCards {
         return null;
       }
       return await (await fetch(match[1])).arrayBuffer();
-    } catch (_error) {
+    } catch {
       return null;
     }
   }
@@ -121,7 +121,7 @@ export default async function OpengraphImage({params}: Props): Promise<ImageResp
         fonts: [{name: "Brand", data: font, weight: 700, style: "normal"}],
       },
     );
-  } catch (_error) {
+  } catch {
     // Last-resort: a pure gradient — no font, no remote image, cannot fail.
     return new ImageResponse(
       <div style={{display: "flex", width: "100%", height: "100%", background: BACKGROUND}}/>,

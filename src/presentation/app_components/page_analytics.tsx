@@ -16,7 +16,7 @@ class UntrackedPaths {
   isUntracked(url: string): boolean {
     try {
       return UNTRACKED_PATH.test(new URL(url, "https://placeholder.invalid").pathname);
-    } catch (_error) {
+    } catch {
       return false;
     }
   }

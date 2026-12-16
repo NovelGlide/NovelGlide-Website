@@ -74,7 +74,7 @@ export class BlogPostFileParser {
     }
     try {
       return JSON.parse(raw) as unknown;
-    } catch (_error) {
+    } catch {
       throw new BlogPostFileError(path, `"${key}" is not a valid quoted string or list`);
     }
   }

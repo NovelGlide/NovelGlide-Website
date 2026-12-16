@@ -85,17 +85,6 @@ const eslintConfig = [
     },
   },
   {
-    // The shared no-empty-catch rule takes a catch whose parameter starts
-    // with `_` as one that drops the error on purpose.
-    files: appFiles,
-    rules: {
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
-      ],
-    },
-  },
-  {
     // node:test's `test()` returns a promise that the runner collects, so a
     // call that is not awaited is how a test file is written. A test file's
     // small helpers (a request builder, a stub) sit beside the tests that use
