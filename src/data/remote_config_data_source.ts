@@ -98,7 +98,7 @@ export default class RemoteConfigDataSource {
         throw error;
       });
       ready = await this.setup;
-    } catch {
+    } catch (_error) {
       // The SDK or the app failed to load: `setup` is already cleared so the
       // next call tries again, and this read gets what an earlier fetch activated, or null.
       return;
@@ -162,7 +162,7 @@ export default class RemoteConfigDataSource {
   private async activateAsync(sdk: RemoteConfigSdk, remoteConfig: RemoteConfig, updatedKeys: ReadonlySet<string>): Promise<void> {
     try {
       await sdk.activate(remoteConfig);
-    } catch {
+    } catch (_error) {
       // The old values stay active; the change reaches the page on its next read.
       return;
     }

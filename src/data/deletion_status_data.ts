@@ -41,7 +41,7 @@ export default class DeletionStatusData {
   readRememberedCode(): string | null {
     try {
       return window.localStorage.getItem(REMEMBERED_CODE_KEY);
-    } catch {
+    } catch (_error) {
       return null;
     }
   }

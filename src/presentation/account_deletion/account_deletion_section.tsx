@@ -237,7 +237,7 @@ export default function AccountDeletionSection({session, online, googleReady, ap
     try {
       const requestCode = await accountSessionRepository.requestDeletion();
       // Accepted: the product signs the page out right away.
-      await accountSessionRepository.signOut().catch(() => undefined);
+      await accountSessionRepository.signOut().catch((_error: unknown) => undefined);
       onAccepted(requestCode);
     } catch (error) {
       const failure = error instanceof DeletionSubmitError ? error.failure : {kind: "failed" as const};

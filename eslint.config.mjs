@@ -85,6 +85,29 @@ const eslintConfig = [
     },
   },
   {
+    // The shared no-empty-catch rule takes a catch whose parameter starts
+    // with `_` as one that drops the error on purpose.
+    files: appFiles,
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", caughtErrorsIgnorePattern: "^_" },
+      ],
+    },
+  },
+  {
+    // Firebase App Check and Google Analytics read their switches from
+    // `window` (the App Check debug token, GA's `ga-disable-<id>` opt-out), so
+    // these two files must write a global there.
+    files: [
+      "src/data/firebase_client_data.ts",
+      "src/presentation/app_components/google_analytics.tsx",
+    ],
+    rules: {
+      "@kai-tw/no-global-variable": "off",
+    },
+  },
+  {
     // node:test's `test()` returns a promise that the runner collects, so a
     // call that is not awaited is how a test file is written. A test file's
     // small helpers (a request builder, a stub) sit beside the tests that use

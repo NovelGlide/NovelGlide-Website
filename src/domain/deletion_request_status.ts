@@ -32,7 +32,7 @@ export class DeletionRequestStatusRules {
     }
     try {
       return this.normalizeRequestCode(decodeURIComponent(raw));
-    } catch {
+    } catch (_error) {
       // A malformed %-escape.
       return null;
     }

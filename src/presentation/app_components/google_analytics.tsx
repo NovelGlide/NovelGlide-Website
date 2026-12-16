@@ -17,12 +17,19 @@ import Script from "next/script";
 // this renders nothing, so committing it does not turn on any tracking.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
+declare global {
+  interface Window {
+    // GA's opt-out flag, read by gtag before it sends a hit.
+    [gaDisableKey: `ga-disable-${string}`]: boolean | undefined;
+  }
+}
+
 export class GoogleAnalyticsSwitch {
   // GA's documented opt-out flag, for a page reached by client-side navigation
   // after gtag already loaded in this tab.
   disableGoogleAnalytics() {
     if (GA_ID && typeof window !== "undefined") {
-      (window as unknown as Record<string, unknown>)[`ga-disable-${GA_ID}`] = true;
+      window[`ga-disable-${GA_ID}`] = true;
     }
   }
 }
