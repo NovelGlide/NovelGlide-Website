@@ -1,5 +1,5 @@
 ---
-title: "The Only EPUB Reader You Need: Text-to-Speech, a Built-In Dictionary, and Cloud Sync in One Free App"
+title: "The only EPUB reader you need: Text-to-speech, a built-in dictionary, and Cloud Sync in one free app"
 date: 2026-07-20
 description: "A free EPUB reader with text-to-speech, a tap-to-look-up Chinese/Japanese dictionary, and Google Drive sync — one app, no ads, no subscription. On iOS and Android."
 tags: ["getting-started"]

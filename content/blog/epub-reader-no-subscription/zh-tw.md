@@ -17,7 +17,7 @@ tags: ["privacy"]
 
 ## 跨裝置同步不用付費
 
-想在手機和平板之間接著讀，在 NovelGlide 不需要付費。它用你自己的 Google Drive 同步書、進度和標記，這部分是免費的。同步怎麼運作可以看[〈用你自己的 Google Drive 同步電子書〉](/zh-tw/blog/epub-google-drive-sync)。
+想在手機和平板之間接著讀，在 NovelGlide 不需要付費。它用你自己的 Google Drive 同步書、進度和醒目提示，這部分是免費的。同步怎麼運作可以看[〈用你自己的 Google Drive 同步電子書〉](/zh-tw/blog/epub-google-drive-sync)。
 
 ## 沒有廣告，也不賣閱讀資料
 

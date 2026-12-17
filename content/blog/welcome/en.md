@@ -1,5 +1,5 @@
 ---
-title: "Welcome to the NovelGlide Blog"
+title: "Welcome to the NovelGlide blog"
 date: 2026-07-19
 description: "News, reading tips, and behind-the-scenes stories from the team behind NovelGlide — a clean, immersive EPUB reader."
 tags: ["announcement"]
