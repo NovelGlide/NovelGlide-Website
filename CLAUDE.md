@@ -46,7 +46,7 @@ the document **client-side from the R2 CDN** at render time:
 
 ```
 src/app/privacy-policy/privacy_policy_content.tsx   ('use client')
-  → localeUtils.getManualUrl('privacy-policy', locale)   // builds the R2 URL
+  → manualUrlBuilder.getManualUrl('privacy-policy', locale)   // builds the R2 URL
   → httpRepository.fetchMarkdownAsync(url)                 // plain fetch() + .text()
   → MarkdownViewer                                         // react-markdown render
 ```
@@ -64,7 +64,7 @@ The fetched URL is
 - **Locale → resource-file mapping.** This site's locales are
   `en` / `zh-tw` / `zh-cn` / `ja` (next-intl; see
   `src/i18n/support_locales.ts`). The R2 files use richer BCP-47 tags,
-  so `LocaleUtils.mapToResourceLocale` maps `zh-tw → zh-Hant-TW` and
+  so `ManualUrlBuilder.mapToResourceLocale` maps `zh-tw → zh-Hant-TW` and
   `zh-cn → zh-Hans-CN`; `en` / `ja` pass through unchanged. The R2 file
   set must carry every mapped tag or that locale shows the error state.
 - **CORS-gated.** This is a browser-side cross-origin fetch, so R2 must
@@ -189,7 +189,7 @@ prefix-free) — there is no locale cookie.
   tag list, loading / error states).
 - `src/i18n/` — next-intl routing (`routing.ts`, `navigation.ts`,
   `request.ts`, `support_locales.ts`) + `alternates.ts` (the canonical /
-  hreflang builder) + `locale_utils.ts` (R2 URL builder). `middleware.ts` is at
+  hreflang builder) + `manual_url_builder.ts` (R2 URL builder). `middleware.ts` is at
   the repo root.
 - `src/config/site.ts` — the canonical production origin (`SITE_URL`).
 - `docs/` — notes the code can't carry (`blog-writing-style.md`).
@@ -214,8 +214,13 @@ that package and bumping the tag. What it asks for here:
 - **Async functions end in `Async`**, a component or a Next-named function
   excepted. **Enums, not string unions or `as const` tables**, so a closed
   set of strings is an `enum` with PascalCase members.
-- **Complexity at most 8.** A component hands each branch of its JSX to a small
-  component; a long `switch` or `||` chain moves to a method.
+- **Complexity: a warning past 15, an error past 25.** A component hands each
+  branch of its JSX to a small component; a long `switch` or `||` chain moves
+  to a method.
+- **Warnings fail too.** Since 0.7.0 the naming and shape rules (the
+  function-form rules, `prefer-enum`, no top-level function, one class per
+  file) are warnings, and `npm run lint` passes `--max-warnings 0`, so a
+  warning fails the lint and CI just as an error does.
 - **No lint suppression comments** (the config ignores inline directives).
 - **Names an outside API fixes** (Google and Apple payloads,
   analytics query keys, `NEXT_PUBLIC_*`) are listed in `foreignPropertyNames` in

@@ -83,7 +83,9 @@ export default function AccountPanel() {
     } catch (error) {
       // Anything unexpected reads as "try later", never as signed in. A
       // session that did sign in is let go: the reader starts over.
-      await accountSessionRepository.signOut().catch(() => undefined);
+      await accountSessionRepository.signOut().catch((signOutError: unknown) => {
+        console.warn("Signing out failed", signOutError);
+      });
       setView(accountViews.viewForError(error));
     }
   }, []);
