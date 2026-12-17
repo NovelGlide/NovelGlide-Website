@@ -1,16 +1,16 @@
 {
   "AppHeader": {
-    "title": "Read Books Anywhere",
-    "subtitle": "Your Entire Library in One App.",
+    "title": "Read books anywhere",
+    "subtitle": "Your entire library in one app.",
     "description": "NovelGlide is an EPUB reader with a clean, immersive reading experience."
   },
   "FeatureSection": {
     "title": "Features",
-    "customFeatTitle": "Customizable Reading Environment",
+    "customFeatTitle": "Customizable reading environment",
     "customFeatDescription": "Adjust the font size and line height, turn dark mode on or off, and choose how page numbers are shown. Make the reading environment your own.",
     "cloudFeatTitle": "Cloud Sync",
     "cloudFeatDescription": "Sign in to keep your books, bookmarks, highlights and collections the same on every device.",
-    "exploreFeatTitle": "OPDS Support",
+    "exploreFeatTitle": "OPDS support",
     "exploreFeatDescription": "NovelGlide reads Open Publication Distribution System (OPDS) catalogs, so you can download books from an OPDS server straight to your bookshelf.",
     "collectionTitle": "Collections",
     "collectionDescription": "Create your own collections to categorize books and arrange them in any order you want.",
@@ -18,9 +18,9 @@
     "bookmarkDescription": "You can manually save your place with a bookmark or let the app automatically save it for you, so you can always jump back to where you left off."
   },
   "General": {
-    "privacyPolicy": "Privacy Policy",
-    "termsOfUse": "Terms of Use",
-    "contactUs": "Contact Us",
+    "privacyPolicy": "Privacy policy",
+    "termsOfUse": "Terms of use",
+    "contactUs": "Contact us",
     "offline": "You're offline",
     "retry": "Try again",
     "cancel": "Cancel",
@@ -71,21 +71,21 @@
     "announcement": "Announcement",
     "guides": "Guides",
     "features": "Features",
-    "getting-started": "Getting Started",
-    "text-to-speech": "Text-to-Speech",
+    "getting-started": "Getting started",
+    "text-to-speech": "Text-to-speech",
     "dictionary": "Dictionary",
     "cloud-sync": "Cloud Sync",
-    "vertical-writing": "Vertical Writing",
-    "language-learning": "Language Learning",
+    "vertical-writing": "Vertical writing",
+    "language-learning": "Language learning",
     "privacy": "Privacy"
   },
   "LoadingComponent": {
     "loading": "Loading...",
-    "description": "Please wait while we load the content for you."
+    "description": "We're loading the content. This might take a moment."
   },
   "ErrorComponent": {
-    "error": "An error occurred",
-    "description": "Sorry, something went wrong while loading the content. Please try again later."
+    "error": "Something went wrong",
+    "description": "Couldn't load the content. Try again later."
   },
   "Locales": {
     "title": "Languages",
@@ -106,7 +106,7 @@
     "errorNetwork": "Couldn't connect. Check your connection and try again.",
     "errorUnavailable": "Couldn't check your account. Try again later.",
     "errorUpdateRequired": "This page has been updated. Reload it and try again.",
-    "deletingStatusLink": "Click here to check the deletion progress with your request code.",
+    "deletingStatusLink": "Check the deletion progress with your request code.",
     "renewingAppStore": "You subscribed to Pro through the App Store. Cancel it in the App Store, then delete your account.",
     "renewingPlay": "You subscribed to Pro through Google Play. Cancel it in Google Play, then delete your account.",
     "renewingUnknownStore": "Your Pro subscription is still set to renew. Cancel it first, then delete your account.",
