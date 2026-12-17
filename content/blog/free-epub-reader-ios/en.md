@@ -1,5 +1,5 @@
 ---
-title: "The Best Free EPUB Reader for iPhone & iPad (When Most Are Paid)"
+title: "The best free EPUB reader for iPhone & iPad (when most are paid)"
 date: 2026-07-20
 description: "Yomu, KyBook, and BookFusion all ask for money to unlock syncing or remove limits. NovelGlide is free on iPhone and iPad — with read-aloud, a Chinese/Japanese dictionary, and your-own-Drive sync included."
 tags: ["getting-started"]

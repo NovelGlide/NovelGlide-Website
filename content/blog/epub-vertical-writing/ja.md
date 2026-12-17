@@ -55,13 +55,13 @@ NovelGlide は本が指定しているページの進行方向（右から左）
 
 - NovelGlide は縦書きで作られた EPUB を縦書きで表示します。横書きで作られた本を縦書きに変換する機能はありません。
 - 縦中横は本に含まれる指定をそのまま表示します。指定のない箇所に NovelGlide が縦中横を追加することはありません。
-- 対応端末は iPhone・iPad・Android です。
+- 対応デバイスは iPhone・iPad・Android です。
 
 ## 使い方
 
 NovelGlide は [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone・iPad）と [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-vertical-writing%26utm_content%3Dja)（Android）から無料でインストールできます。お手持ちの DRM のない縦書きの EPUB を追加して開けば、設定を変えなくても縦書き・右から左で表示されます。
 
-読み上げや辞書、端末間の同期など、ほかの機能については[これ一つで足りる無料EPUBリーダー](/ja/blog/all-in-one-epub-reader)で紹介しています。
+読み上げや辞書、デバイス間の同期など、ほかの機能については[これ一つで足りる無料EPUBリーダー](/ja/blog/all-in-one-epub-reader)で紹介しています。
 
 ## よくある質問
 

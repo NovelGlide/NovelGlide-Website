@@ -33,7 +33,7 @@ EPUB 本身是直書排版的話，NovelGlide 開啟時會自動用直書顯示�
 
 ## 直書時其他功能照常可用
 
-直書時一樣可以點字查教育部辭典，書內搜尋和螢光筆標記也都能用。查字典的用法可以看[〈原文書邊讀邊查生字〉](/zh-tw/blog/chinese-learner-epub-dictionary)。
+直書時一樣可以點字查教育部辭典，書內搜尋和醒目提示也都能用。查字典的用法可以看[〈原文書邊讀邊查生字〉](/zh-tw/blog/chinese-learner-epub-dictionary)。
 
 ## 目前的限制
 

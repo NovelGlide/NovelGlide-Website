@@ -5,13 +5,13 @@ description: "電子書進度、書庫想跨裝置同步，又不想被書城綁
 tags: ["cloud-sync", "privacy"]
 ---
 
-在書城買的電子書，閱讀進度、劃線和書庫都存在書城的 App 和帳號裡。換手機要重新登入，平板和手機之間接著讀要靠書城的雲端，哪天不用那個平台了，資料也帶不走。
+在書城買的電子書，閱讀進度、劃線和書庫都存在書城的 App 和帳戶裡。換手機要重新登入，平板和手機之間接著讀要靠書城的雲端，哪天不用那個平台了，資料也帶不走。
 
-NovelGlide 的做法是用你自己的 Google Drive 同步：書、進度和標記存在你的 Google 帳號裡，不綁任何書城。這篇說明同步怎麼運作，以及有哪些限制。
+NovelGlide 的做法是用你自己的 Google Drive 同步：書、進度和醒目提示存在你的 Google 帳戶裡，不綁任何書城。這篇說明同步怎麼運作，以及有哪些限制。
 
 ## 資料直接存到你的 Google Drive
 
-同步是你的裝置直接連到你自己的 Google Drive，中間不經過 NovelGlide 的伺服器。你用自己的 Google 帳號登入，資料就存在你的雲端空間裡，我這邊碰不到，也不會保管你的資料。
+同步是你的裝置直接連到你自己的 Google Drive，中間不經過 NovelGlide 的伺服器。你用自己的 Google 帳戶登入，資料就存在你的雲端空間裡，我這邊碰不到，也不會保管你的資料。
 
 ## 會同步哪些東西
 
@@ -19,7 +19,7 @@ NovelGlide 的做法是用你自己的 Google Drive 同步：書、進度和標�
 
 - 書（EPUB 檔案、封面、書目資料）
 - 閱讀進度
-- 螢光筆標記和書籤
+- 醒目提示和書籤
 - 收藏分類
 
 App 本身的設定（像佈景主題、字型）是每台裝置各自設定的，不會同步。
@@ -29,7 +29,7 @@ App 本身的設定（像佈景主題、字型）是每台裝置各自設定的�
 ![Google Drive 同步的設定畫面](/blog/epub-google-drive-sync/cloud_sync-zh-tw.png)
 
 1. 到「設定」，開啟「啟用雲端同步」。
-2. 下方會出現 Google 帳號的卡片，點「登入」，用你的 Google 帳號授權。
+2. 下方會出現 Google 帳戶的卡片，點「登入」，用你的 Google 帳戶授權。
 
 登入後會自動開啟自動同步，並在背景跑第一次同步。
 
@@ -41,7 +41,7 @@ App 本身的設定（像佈景主題、字型）是每台裝置各自設定的�
 
 ## 換手機或重裝 App
 
-換了手機或重裝 App 後，登入同一個 Google 帳號，書庫清單、閱讀進度、書籤和標記會馬上以「雲端書」的樣子出現。
+換了手機或重裝 App 後，登入同一個 Google 帳戶，書庫清單、閱讀進度、書籤和醒目提示會馬上以「雲端書」的樣子出現。
 
 書的檔案不會一次全部下載，免得一下子用掉太多流量和空間。點哪一本，才會下載那一本的檔案。
 
@@ -62,14 +62,14 @@ App 本身的設定（像佈景主題、字型）是每台裝置各自設定的�
 
 ## 其他要知道的事
 
-- 同步用的是你自己的 Google Drive 空間，會佔用你的 Google 儲存空間。App 裡的「管理儲存空間」可以直接連到 Google 查看。
+- 同步用的是你自己的 Google Drive 空間，會佔用你的 Google 儲存空間。App 裡的「管理儲存空間」可以直接連到 Google 檢視。
 - 一部分同步資料放在 Google Drive 給 App 專用的隱藏區域，所以它是一份備份，不是你可以在 Drive 裡逐本開啟的資料夾。
 - 「是否開啟同步」這個開關本身也是每台裝置各自設定的。
 - 目前支援 iPhone、iPad 和 Android。
 
 ## 開始使用
 
-NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-google-drive-sync%26utm_content%3Dzh-tw)（Android）免費下載。安裝後到「設定」→「啟用雲端同步」，用 Google 帳號登入就好。
+NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-google-drive-sync%26utm_content%3Dzh-tw)（Android）免費下載。安裝後到「設定」→「啟用雲端同步」，用 Google 帳戶登入就好。
 
 其他功能，像朗讀和查字典，可以看[〈唯一你需要的 EPUB 閱讀器〉](/zh-tw/blog/all-in-one-epub-reader)。
 
@@ -85,4 +85,4 @@ A：各自新增的內容會自動合併；同一個地方改成不同內容時�
 
 **Q：會佔用我的 Google 空間嗎？**
 
-A：會，資料存在你自己的 Google Drive。可以從 App 裡的「管理儲存空間」查看。
+A：會，資料存在你自己的 Google Drive。可以從 App 裡的「管理儲存空間」檢視。

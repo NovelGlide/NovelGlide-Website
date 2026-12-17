@@ -1,5 +1,5 @@
 ---
-title: "Free Text-to-Speech in NovelGlide: Read Your EPUBs Aloud, Hands-Free"
+title: "Free text-to-speech in NovelGlide: Read your EPUBs aloud, hands-free"
 date: 2026-07-20
 description: "NovelGlide reads your EPUB books aloud for free — no per-minute cap, no subscription. Here is how to start hands-free reading and adjust the voice, speed, and pitch."
 tags: ["text-to-speech"]
