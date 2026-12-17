@@ -217,9 +217,10 @@ that package and bumping the tag. What it asks for here:
 - **Complexity: a warning past 15, an error past 25.** A component hands each
   branch of its JSX to a small component; a long `switch` or `||` chain moves
   to a method.
-- **Some rules are warnings.** Since 0.7.0 the naming and shape rules (the
+- **Warnings fail too.** Since 0.7.0 the naming and shape rules (the
   function-form rules, `prefer-enum`, no top-level function, one class per
-  file) show in review but don't fail the run.
+  file) are warnings, and `npm run lint` passes `--max-warnings 0`, so a
+  warning fails the lint and CI just as an error does.
 - **No lint suppression comments** (the config ignores inline directives).
 - **Names an outside API fixes** (Google and Apple payloads,
   analytics query keys, `NEXT_PUBLIC_*`) are listed in `foreignPropertyNames` in
