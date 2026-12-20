@@ -6,3 +6,4 @@ export const SITE_URL = "https://novelglide.kai-wu.net";
 // organization's `sameAs` profiles in the structured data.
 export const INSTAGRAM_URL = "https://www.instagram.com/novelglide/";
 export const THREADS_URL = "https://www.threads.com/@novelglide";
+export const FACEBOOK_URL = "https://www.facebook.com/novelglide/";

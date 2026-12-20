@@ -1,6 +1,6 @@
 import NavLink from "./nav-link";
 import { useTranslations } from "next-intl";
-import {INSTAGRAM_URL, THREADS_URL} from "@/config/site";
+import {FACEBOOK_URL, INSTAGRAM_URL, THREADS_URL} from "@/config/site";
 
 export default function AppFooter() {
   const t = useTranslations('General');
@@ -45,6 +45,9 @@ export default function AppFooter() {
         </a>
         <a href={THREADS_URL} target="_blank" rel="noopener noreferrer">
           Threads
+        </a>
+        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+          Facebook
         </a>
       </div>
       <p className="mt-4 text-sm text-on-surface-variant">
