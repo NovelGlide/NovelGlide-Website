@@ -40,22 +40,7 @@
     "qrHint": "用電腦看嗎？掃描你手機對應的 QR code。"
   },
   "Contact": {
-    "nameLabel": "稱呼",
-    "emailLabel": "電子郵件",
     "optional": "選填",
-    "emailHint": "留下電子郵件，我們才能回覆你，也只會用於回覆。",
-    "categoryLabel": "類別",
-    "category": {
-      "bug": "問題回報",
-      "feature": "功能建議",
-      "account": "帳戶與購買"
-    },
-    "deviceTypeLabel": "作業系統",
-    "device": {
-      "apple": "iOS",
-      "android": "Android"
-    },
-    "messageLabel": "內容",
     "messageLength": "{count, number} / {max, number}",
     "submit": "送出",
     "submitting": "傳送中...",
@@ -65,7 +50,8 @@
     "errorNetwork": "無法送出。請檢查網路後再試一次。",
     "errorUnavailable": "無法送出，請稍後再試。",
     "unconfigured": "聯絡表單尚未設定，目前無法送出訊息。",
-    "other": "其他"
+    "loadFailed": "無法載入聯絡表單。",
+    "offlineBody": "連上網路後將顯示聯絡表單。"
   },
   "Tags": {
     "announcement": "公告",

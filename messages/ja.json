@@ -40,22 +40,7 @@
     "qrHint": "パソコンで見ていますか？お使いのスマホ向けのコードをスキャンしてください。"
   },
   "Contact": {
-    "nameLabel": "お名前",
-    "emailLabel": "メールアドレス",
     "optional": "任意",
-    "emailHint": "メールアドレスをご入力いただいた場合のみ返信できます。返信以外には使用しません。",
-    "categoryLabel": "お問い合わせの種類",
-    "category": {
-      "bug": "不具合の報告",
-      "feature": "機能のご要望",
-      "account": "アカウント・ご購入について"
-    },
-    "deviceTypeLabel": "ご利用のOS",
-    "device": {
-      "apple": "iOS",
-      "android": "Android"
-    },
-    "messageLabel": "お問い合わせ内容",
     "messageLength": "{count, number} / {max, number}",
     "submit": "送信",
     "submitting": "送信中...",
@@ -65,7 +50,8 @@
     "errorNetwork": "送信できませんでした。接続を確認してもう一度お試しください。",
     "errorUnavailable": "送信できませんでした。しばらくしてからもう一度お試しください。",
     "unconfigured": "お問い合わせフォームが設定されていないため、現在は送信できません。",
-    "other": "その他"
+    "loadFailed": "お問い合わせフォームを読み込めませんでした。",
+    "offlineBody": "インターネットに接続すると、お問い合わせフォームが表示されます。"
   },
   "Tags": {
     "announcement": "お知らせ",

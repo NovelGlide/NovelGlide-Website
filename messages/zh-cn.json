@@ -40,22 +40,7 @@
     "qrHint": "用电脑看吗？扫描你手机对应的二维码。"
   },
   "Contact": {
-    "nameLabel": "称呼",
-    "emailLabel": "电子邮箱",
     "optional": "选填",
-    "emailHint": "留下电子邮箱，我们才能回复你，也只会用于回复。",
-    "categoryLabel": "类别",
-    "category": {
-      "bug": "问题反馈",
-      "feature": "功能建议",
-      "account": "账户与购买"
-    },
-    "deviceTypeLabel": "操作系统",
-    "device": {
-      "apple": "iOS",
-      "android": "Android"
-    },
-    "messageLabel": "内容",
     "messageLength": "{count, number} / {max, number}",
     "submit": "发送",
     "submitting": "发送中...",
@@ -65,7 +50,8 @@
     "errorNetwork": "无法发送。请检查网络后再试一次。",
     "errorUnavailable": "无法发送，请稍后再试。",
     "unconfigured": "联系表单尚未配置，目前无法发送消息。",
-    "other": "其他"
+    "loadFailed": "无法加载联系表单。",
+    "offlineBody": "连上网络后将显示联系表单。"
   },
   "Tags": {
     "announcement": "公告",

@@ -1,34 +1,23 @@
 // A message sent through the website's contact form, checked in the browser
-// before it goes to the backend's submitFeedback, which checks it again.
+// against the form's definition before it goes to the backend's submitFeedback,
+// which checks it again.
 
-export enum ContactCategory {
-  Bug = "bug",
-  Feature = "feature",
-  Account = "account",
-  Other = "other",
-}
+import {
+  type ContactField,
+  type ContactFormDefinition,
+  ContactFieldType,
+  ContactFormRules,
+  type ContactMultipleField,
+} from "./contact_form_definition.ts";
 
-// The device the sender picked, if any; a blank choice is null, not "other".
-export enum ContactDevice {
-  Apple = "apple",
-  Android = "android",
-  Other = "other",
-}
+// Text, an option's code, or the codes of a `multiple` field.
+export type ContactAnswer = string | string[];
 
-// RFC 5321 caps a forward path at 254 characters.
-export const CONTACT_EMAIL_MAX_LENGTH = 254;
-export const CONTACT_MESSAGE_MAX_LENGTH = 5000;
-export const CONTACT_NAME_MAX_LENGTH = 100;
+// Answers by field id. A Map, since the ids come from the backend and a plain
+// object already has keys of its own.
+export type ContactAnswers = ReadonlyMap<string, ContactAnswer>;
 
-export type ContactMessage = {
-  // null when the sender left the field blank: we then have no way to reply.
-  email: string | null;
-  // null when left blank: the sender stays anonymous.
-  name: string | null;
-  category: ContactCategory;
-  message: string;
-  device: ContactDevice | null;
-};
+const contactFormRules = new ContactFormRules();
 
 // The address is used as a mailto: link to reply, so only characters with no
 // meaning in a URI are allowed. The backend (submitFeedback) checks the same
@@ -60,30 +49,79 @@ const BIDI_CONTROLS = /[\u202A-\u202E\u2066-\u2069]/g;
 const ZERO_WIDTH_CHARS = /[\u200B-\u200D\uFEFF]/g;
 
 export class ContactMessageParser {
-  private isContactCategory(value: unknown): value is ContactCategory {
-    return Object.values(ContactCategory).some((category) => category === value);
+  // Whether every required field has something in it, so the form can be sent.
+  // What it holds is checked by parseContactMessage.
+  isComplete(form: ContactFormDefinition, answers: ContactAnswers): boolean {
+    return form.fields.every((field) => {
+      const answer = answers.get(field.id) ?? "";
+      return !field.required || (typeof answer === "string" ? answer.trim() : answer).length > 0;
+    });
   }
 
-  // "" is the select's blank choice; absent and null mean the same. undefined
-  // marks a value outside the set.
-  private optionalDevice(value: unknown): ContactDevice | null | undefined {
-    if (value === undefined || value === null || value === "") {
+  // Returns the cleaned answers, without the fields left blank, or null when any
+  // field is missing, malformed or over its limit. Text is NFC-normalized and
+  // stripped of controls and invisible formatting first; limits apply to what
+  // remains.
+  parseContactMessage(form: ContactFormDefinition, answers: ContactAnswers): ContactAnswers | null {
+    const parsed = new Map<string, ContactAnswer>();
+    for (const field of form.fields) {
+      const answer = this.parseAnswer(field, answers.get(field.id));
+      if (answer === undefined || (answer === null && field.required)) {
+        return null;
+      }
+      if (answer !== null) {
+        parsed.set(field.id, answer);
+      }
+    }
+    return parsed;
+  }
+
+  // null for a field left blank, undefined for an answer that must reject the
+  // whole submission.
+  private parseAnswer(field: ContactField, answer: ContactAnswer | undefined): ContactAnswer | null | undefined {
+    if (answer === undefined || answer.length === 0) {
       return null;
     }
-    return Object.values(ContactDevice).find((device) => device === value);
+    if (field.type === ContactFieldType.Multiple) {
+      return this.parseCodes(field, answer);
+    }
+    if (typeof answer !== "string") {
+      return undefined;
+    }
+    switch (field.type) {
+      case ContactFieldType.Single:
+        return field.options.find((option) => option.code === answer)?.code;
+      case ContactFieldType.Email:
+        return this.parseEmail(answer, field.maxLength);
+      case ContactFieldType.Text:
+        return this.cleanTextField(
+          answer,
+          field.maxLength,
+          contactFormRules.isMultiline(field) ? this.cleanMultilineText : this.cleanSingleLineText,
+        );
+    }
   }
 
-  // Shared shape of the text-field cleaners: null for absent or blank once
+  private parseCodes(field: ContactMultipleField, answer: ContactAnswer): string[] | undefined {
+    if (typeof answer === "string" || answer.length > field.maxSelections || new Set(answer).size !== answer.length) {
+      return undefined;
+    }
+    return answer.every((code) => field.options.some((option) => option.code === code)) ? answer : undefined;
+  }
+
+  private parseEmail(answer: string, maxLength: number): string | null | undefined {
+    const email = this.cleanTextField(answer, maxLength, this.cleanEmail);
+    return typeof email === "string" && !EMAIL_PATTERN.test(email) ? undefined : email;
+  }
+
+  // Shared shape of the text-field cleaners: null for a text that is blank once
   // cleaned, undefined for a value that must reject the whole submission.
   private cleanTextField(
-    value: unknown,
+    value: string,
     maxLength: number,
     clean: (raw: string) => string | undefined,
   ): string | null | undefined {
-    if (value === undefined || value === null) {
-      return null;
-    }
-    if (typeof value !== "string" || value.length > maxLength * RAW_LENGTH_FACTOR) {
+    if (value.length > maxLength * RAW_LENGTH_FACTOR) {
       return undefined;
     }
     const cleaned = clean(value.normalize("NFC"));
@@ -93,7 +131,7 @@ export class ContactMessageParser {
     return cleaned === "" ? null : cleaned;
   }
 
-  private cleanMessage(text: string): string {
+  private cleanMultilineText(text: string): string {
     return text
       .replace(/\r\n?/g, "\n")
       .replace(CONTROL_CHARS_EXCEPT_TAB_LF, "")
@@ -103,7 +141,7 @@ export class ContactMessageParser {
 
   // Tabs and line breaks count as whitespace and collapse with the rest; other
   // controls are dropped.
-  private cleanName(text: string): string {
+  private cleanSingleLineText(text: string): string {
     return text
       .replace(BIDI_CONTROLS, "")
       .replace(ZERO_WIDTH_CHARS, "")
@@ -114,8 +152,8 @@ export class ContactMessageParser {
   }
 
   // Any control character, line breaks included, rejects the address: unlike a
-  // name it can't be repaired without guessing what was meant. Only the domain is
-  // lowercased; the local part is case-sensitive by RFC 5321.
+  // single line of text, it can't be repaired without guessing what was meant.
+  // Only the domain is lowercased; the local part is case-sensitive by RFC 5321.
   private cleanEmail(text: string): string | undefined {
     const stripped = text.replace(BIDI_CONTROLS, "").replace(ZERO_WIDTH_CHARS, "");
     if (new RegExp(CONTROL_CHARS.source).test(stripped)) {
@@ -128,38 +166,4 @@ export class ContactMessageParser {
     }
     return trimmed.slice(0, at + 1) + trimmed.slice(at + 1).toLowerCase();
   }
-
-  // Returns the cleaned message, or null when any field is missing, malformed or
-  // over its limit. Text is NFC-normalized and stripped of controls and invisible
-  // formatting first; limits apply to what remains.
-  parseContactMessage(input: unknown): ContactMessage | null {
-    if (typeof input !== "object" || input === null) {
-      return null;
-    }
-    const fields = input as Record<string, unknown>;
-
-    const cleaned = this.cleanFields(fields);
-    if (cleaned === null || !this.isContactCategory(fields.category)) {
-      return null;
-    }
-
-    return {...cleaned, category: fields.category};
-  }
-
-  // Every field but the category, cleaned; null when one is missing, malformed
-  // or over its limit.
-  private cleanFields(fields: Record<string, unknown>): Omit<ContactMessage, "category"> | null {
-    const email = this.cleanTextField(fields.email, CONTACT_EMAIL_MAX_LENGTH, this.cleanEmail);
-    const name = this.cleanTextField(fields.name, CONTACT_NAME_MAX_LENGTH, this.cleanName);
-    const message = this.cleanTextField(fields.message, CONTACT_MESSAGE_MAX_LENGTH, this.cleanMessage);
-    const device = this.optionalDevice(fields.device);
-    if (email === undefined || name === undefined || device === undefined || !message) {
-      return null;
-    }
-    if (email !== null && !EMAIL_PATTERN.test(email)) {
-      return null;
-    }
-    return {email, name, message, device};
-  }
 }
-
