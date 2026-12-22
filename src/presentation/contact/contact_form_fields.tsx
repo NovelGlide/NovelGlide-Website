@@ -84,7 +84,9 @@ export default function ContactFormFields({form}: {form: ContactFormDefinition})
   }
 
   return (
-    <form onSubmit={handleSubmitAsync} className="flex flex-col gap-5">
+    // noValidate: the browser's own check would stop a bad email before ours can
+    // mark the field, and would word it in the browser's language.
+    <form noValidate onSubmit={handleSubmitAsync} className="flex flex-col gap-5">
       {form.fields.map((field) => (
         <ContactFieldControl
           key={field.id}

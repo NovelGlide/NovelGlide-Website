@@ -47,7 +47,7 @@ export default function ContactFieldControl({field, answer, onChange, disabled, 
   switch (field.type) {
     case ContactFieldType.Single:
     case ContactFieldType.Multiple:
-      return <ChoiceControl field={field} answer={answer} onChange={onChange} disabled={disabled} isInvalid={isInvalid}/>;
+      return <ChoiceControl field={field} answer={answer} onChange={onChange} disabled={disabled}/>;
     case ContactFieldType.Text:
     case ContactFieldType.Email:
       return <TextControl field={field} answer={answer} onChange={onChange} disabled={disabled} isInvalid={isInvalid}/>;
@@ -61,7 +61,7 @@ function OptionalMark({field}: {field: ContactField}) {
 
 // The options as the app's chips: a radio group for one choice, checkboxes for
 // several.
-function ChoiceControl({field, answer, onChange, disabled, isInvalid}: ControlProps<ContactSingleField | ContactMultipleField>) {
+function ChoiceControl({field, answer, onChange, disabled}: Omit<ControlProps<ContactSingleField | ContactMultipleField>, "isInvalid">) {
   const id = useId();
   const isMultiple = field.type === ContactFieldType.Multiple;
   const selected = typeof answer === "string" ? [answer] : (answer ?? []);
@@ -88,7 +88,6 @@ function ChoiceControl({field, answer, onChange, disabled, isInvalid}: ControlPr
         role={isMultiple ? "group" : "radiogroup"}
         aria-labelledby={`${id}-title`}
         aria-describedby={descriptionId}
-        aria-invalid={isInvalid}
         className="flex flex-wrap gap-2"
       >
         {field.options.map(({code, label}) => {

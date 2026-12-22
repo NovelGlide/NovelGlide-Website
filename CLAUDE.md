@@ -175,7 +175,8 @@ secret on this site for it. The app's feedback page sends to `submitFeedback` to
   reCAPTCHA Enterprise. Sending takes a limited-use App Check token of its own
   (`limitedUseAppCheckToken`), because the backend spends the token it accepts;
   it also allows an address 5 messages an hour.
-- **Failures.** An email that fails the check gets a line under its field. A failed send has only three messages: fields refused (`E632`), no connection,
+- **Failures.** An email that fails the check gets a line under its field. A
+  failed send has only three messages: fields refused (`E632`), no connection,
   and "try later" for everything else (App Check, the rate limit, the backend),
   so the page reveals nothing about the checks.
 - **Logs never carry the sender's name, email or message.**
