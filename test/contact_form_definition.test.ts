@@ -13,7 +13,7 @@ const MESSAGE = {...NOTHING, id: "message", type: "text", required: true, title:
 const EMAIL = {...NOTHING, id: "email", type: "email", required: false, title: "Email", description: "To reply.", maxLength: 254};
 
 function parse(...fields: unknown[]) {
-  return contactFormRules.parseContactForm({formId: "feedback", version: 1, fields});
+  return contactFormRules.parseContactForm({formId: "feedback", fields});
 }
 
 describe("parseContactForm", () => {
