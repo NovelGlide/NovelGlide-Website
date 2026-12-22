@@ -1,7 +1,9 @@
 import ContactApiRepositoryData from "@/data/contact_api_repository_data";
-import type {ContactMessage} from "@/domain/contact_message";
+import type {ContactFormDefinition} from "@/domain/contact_form_definition";
+import type {ContactAnswers} from "@/domain/contact_message";
 
-// Facade the browser form sends through; failures throw ContactSendError.
+// Facade the browser form loads and sends through; a failed send throws
+// ContactSendError.
 export default class ContactApiRepository {
   private readonly data: ContactApiRepositoryData;
 
@@ -13,8 +15,13 @@ export default class ContactApiRepository {
     return this.data.isConfigured;
   }
 
-  sendAsync(message: ContactMessage, locale: string): Promise<void> {
-    return this.data.sendAsync(message, locale);
+  // The form in the page's language. Throws when it can't be loaded or read.
+  loadFormAsync(locale: string): Promise<ContactFormDefinition> {
+    return this.data.loadFormAsync(locale);
+  }
+
+  sendAsync(answers: ContactAnswers, locale: string): Promise<void> {
+    return this.data.sendAsync(answers, locale);
   }
 }
 

@@ -70,6 +70,19 @@ export class AccountSessionRules {
     return AccountSessionFailureCode.Unavailable;
   }
 
+  // An error App Check throws when it can't get the token a call needs
+  // ("appCheck/<code>"), or null for any other error. Offline, reCAPTCHA fails
+  // with a code of its own, so the connection decides first.
+  classifyAppCheckError(error: unknown, isOnline: boolean): AccountSessionFailureCode | null {
+    const code = error instanceof Error ? (error as {code?: unknown}).code : undefined;
+    if (typeof code !== "string" || !code.startsWith("appCheck/")) {
+      return null;
+    }
+    return !isOnline || code === "appCheck/fetch-network-error"
+      ? AccountSessionFailureCode.Network
+      : AccountSessionFailureCode.Unavailable;
+  }
+
   // A FirebaseError code from `signInWithCredential`.
   classifyAuthError(code: string): AccountSessionFailureCode {
     switch (code) {

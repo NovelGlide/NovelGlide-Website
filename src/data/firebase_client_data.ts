@@ -60,8 +60,8 @@ export class FirebaseClientData {
     return this.app;
   }
 
-  // The SDK is imported on first use, so only the account pages and a sent
-  // contact form download it.
+  // The SDK is imported on first use, so only the account pages and the
+  // contact page download it.
   // A sign-in is kept in the tab's session storage, so it lasts from the login
   // page to the deletion page; closing the tab or signing out removes it.
   loadFirebaseClient(config: AccountDeletionConfig): Promise<FirebaseClient> {
@@ -132,6 +132,11 @@ export class FirebaseClientData {
             accountSessionRules.classifyCallableError(error.code, error.details),
             {code: error.code, details: error.details},
           );
+        }
+        // A limited-use token that can't be fetched is thrown as App Check's own error.
+        const appCheckFailure = accountSessionRules.classifyAppCheckError(error, navigator.onLine);
+        if (appCheckFailure !== null) {
+          throw new AccountSessionError(appCheckFailure);
         }
         throw error;
       } finally {

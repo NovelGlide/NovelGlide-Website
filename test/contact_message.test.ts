@@ -1,18 +1,36 @@
 import assert from "node:assert/strict";
 import {describe, it} from "node:test";
-import {
-  CONTACT_EMAIL_MAX_LENGTH,
-  CONTACT_MESSAGE_MAX_LENGTH,
-  CONTACT_NAME_MAX_LENGTH,
-  ContactMessageParser,
-} from "../src/domain/contact_message.ts";
+import {type ContactFormDefinition, ContactFieldType} from "../src/domain/contact_form_definition.ts";
+import {type ContactAnswer, ContactMessageParser} from "../src/domain/contact_message.ts";
 
 const contactMessageParser = new ContactMessageParser();
 
+const CONTACT_EMAIL_MAX_LENGTH = 254;
+const CONTACT_MESSAGE_MAX_LENGTH = 5000;
+const CONTACT_NAME_MAX_LENGTH = 100;
+
+const TEXTS = {description: null, title: "Title"};
+const FORM: ContactFormDefinition = {
+  fields: [
+    {...TEXTS, id: "category", type: ContactFieldType.Single, required: true, options: [{code: "bug", label: "Bug"}, {code: "account", label: "Account"}]},
+    {...TEXTS, id: "device", type: ContactFieldType.Single, required: false, options: [{code: "android", label: "Android"}]},
+    {...TEXTS, id: "genres", type: ContactFieldType.Multiple, required: false, maxSelections: 2, options: [{code: "a", label: "A"}, {code: "b", label: "B"}, {code: "c", label: "C"}]},
+    {...TEXTS, id: "message", type: ContactFieldType.Text, required: true, maxLength: CONTACT_MESSAGE_MAX_LENGTH},
+    {...TEXTS, id: "email", type: ContactFieldType.Email, required: false, maxLength: CONTACT_EMAIL_MAX_LENGTH},
+    {...TEXTS, id: "name", type: ContactFieldType.Text, required: false, maxLength: CONTACT_NAME_MAX_LENGTH},
+  ],
+};
+
 const VALID = {category: "bug", message: "Pages skip.", email: "", name: "", device: ""};
 
-function parse(overrides: Record<string, unknown>) {
-  return contactMessageParser.parseContactMessage({...VALID, ...overrides});
+function toAnswers(overrides: Record<string, ContactAnswer>) {
+  return new Map<string, ContactAnswer>(Object.entries({...VALID, ...overrides}));
+}
+
+// The cleaned answers by field id, null when the message is rejected.
+function parse(overrides: Record<string, ContactAnswer>): Record<string, ContactAnswer> | null {
+  const result = contactMessageParser.parseContactMessage(FORM, toAnswers(overrides));
+  return result.kind === "valid" ? Object.fromEntries(result.answers) : null;
 }
 
 describe("parseContactMessage", () => {
@@ -86,7 +104,7 @@ describe("parseContactMessage", () => {
     });
 
     it("treats a blank email as absent", () => {
-      assert.equal(parse({email: " \u200B "})?.email, null);
+      assert.deepEqual(parse({email: " \u200B "}), {category: "bug", message: "Pages skip."});
     });
 
     it("applies the length limit to the cleaned address", () => {
@@ -140,8 +158,8 @@ describe("parseContactMessage", () => {
       assert.equal(parse({message: " \u0000\u202E\r\n\t "}), null);
     });
 
-    it("turns a name that is empty once cleaned into null", () => {
-      assert.equal(parse({name: "\u200B\u202E \t"})?.name, null);
+    it("leaves out a name that is empty once cleaned", () => {
+      assert.deepEqual(parse({name: "\u200B\u202E \t"}), {category: "bug", message: "Pages skip."});
     });
   });
 
@@ -163,18 +181,55 @@ describe("parseContactMessage", () => {
     });
   });
 
-  describe("allowlists and types", () => {
-    it("accepts a known category and device", () => {
-      assert.deepEqual(parse({category: "account", device: "android"}), {
-        email: null, name: null, category: "account", message: "Pages skip.", device: "android",
+  describe("choices", () => {
+    it("sends the chosen options and leaves out what is blank", () => {
+      assert.deepEqual(parse({category: "account", device: "android", genres: ["c", "a"]}), {
+        category: "account", device: "android", genres: ["c", "a"], message: "Pages skip.",
       });
+      assert.deepEqual(parse({genres: []}), {category: "bug", message: "Pages skip."});
     });
 
-    it("rejects an unknown category or device and non-string fields", () => {
+    it("rejects a code the form does not list", () => {
       assert.equal(parse({category: "spam"}), null);
       assert.equal(parse({device: "nokia"}), null);
-      assert.equal(parse({message: 42}), null);
-      assert.equal(contactMessageParser.parseContactMessage(null), null);
+      assert.equal(parse({genres: ["a", "z"]}), null);
     });
+
+    it("rejects too many choices, a repeated one and the wrong kind of answer", () => {
+      assert.equal(parse({genres: ["a", "b", "c"]}), null);
+      assert.equal(parse({genres: ["a", "a"]}), null);
+      assert.equal(parse({genres: "a"}), null);
+      assert.equal(parse({category: ["bug"]}), null);
+      assert.equal(parse({message: ["text"]}), null);
+    });
+  });
+
+  it("names every field that is wrong", () => {
+    const answers = toAnswers({category: "", email: "mika@localhost", name: "Mika"});
+    assert.deepEqual(contactMessageParser.parseContactMessage(FORM, answers), {kind: "invalid", fieldIds: new Set(["category", "email"])});
+  });
+
+  it("rejects a required field left blank", () => {
+    assert.equal(parse({category: ""}), null);
+    assert.equal(parse({message: ""}), null);
+  });
+
+  it("leaves out an answer to a field the form does not have", () => {
+    assert.deepEqual(parse({extra: "x"}), {category: "bug", message: "Pages skip."});
+  });
+});
+
+describe("isComplete", () => {
+  it("needs every required field and no optional one", () => {
+    assert.equal(contactMessageParser.isComplete(FORM, new Map()), false);
+    assert.equal(contactMessageParser.isComplete(FORM, toAnswers({category: ""})), false);
+    assert.equal(contactMessageParser.isComplete(FORM, toAnswers({message: " \n "})), false);
+    assert.equal(contactMessageParser.isComplete(FORM, toAnswers({})), true);
+  });
+
+  it("needs one choice of a required multiple field", () => {
+    const form: ContactFormDefinition = {fields: FORM.fields.map((field) => ({...field, required: field.id === "genres"}))};
+    assert.equal(contactMessageParser.isComplete(form, toAnswers({genres: []})), false);
+    assert.equal(contactMessageParser.isComplete(form, toAnswers({genres: ["a"]})), true);
   });
 });

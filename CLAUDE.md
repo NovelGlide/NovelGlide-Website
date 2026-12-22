@@ -149,23 +149,34 @@ before writing or editing one.
 
 ## Contact Form (backend-backed, write-only)
 
-`/contact` replaces Facebook DM as the way to reach us. The browser form checks
-the fields with `src/domain/contact_message.ts`, then calls the backend
-callable `submitFeedback` through `firebaseClientData`, the same client the
-account pages use. The backend stores the message, and keeps the sender's name
-and email, when given, apart from it and deletes them a year later. There is no API route, cron job or secret on this site for it.
-Name, email and device are optional; without an email we cannot reply. The
-app's feedback page calls the same callable.
+`/contact` replaces Facebook DM as the way to reach us. The page asks the
+backend callable `getForm` what the form holds (the fields, their order, titles,
+descriptions, options and limits, in the page's language), draws it, checks the
+answers with `src/domain/contact_message.ts`, then calls `submitFeedback`. Both
+go through `firebaseClientData`, the same client the account pages use. The
+backend stores the message, and keeps the sender's name and email, when given,
+apart from it and deletes them a year later. There is no API route, cron job or
+secret on this site for it. The app's feedback page sends to `submitFeedback` too.
 
+- **The form is data.** No field, option or label is written in this repo; a
+  change to the form takes no deploy here. `messages/*.json` holds only what is
+  around the fields (the buttons, the sent and failed notices, "Optional").
+  `src/domain/contact_form_definition.ts` reads the definition: a field of a type
+  it doesn't know fails the whole form, so a new type ships here first. A text
+  field of more than 200 characters is a box of several lines with a count.
+- **States.** A skeleton while it loads, a notice while offline (it loads by
+  itself on reconnect), and an error with a retry button. There is no built-in
+  copy of the form to fall back to.
 - **Config.** The form needs the same public Firebase settings as the account
-  pages (`account_deletion_config.ts`); without them it shows its "not set up"
-  notice and a disabled button. Staging and production follow
+  pages (`account_deletion_config.ts`); without them the page shows only its
+  "not set up" notice. Staging and production follow
   `NEXT_PUBLIC_API_ENVIRONMENT`, as the account pages do.
-- **App Check, started on submit.** Firebase loads only when a message is sent,
-  so opening the page asks reCAPTCHA Enterprise for nothing. Each call takes a
-  limited-use App Check token (`limitedUseAppCheckToken`), because the backend
-  spends the token it accepts; it also allows an address 5 messages an hour.
-- **Failures.** Only three messages: fields refused (`E632`), no connection,
+- **App Check.** Loading the form starts it, so opening the page contacts
+  reCAPTCHA Enterprise. Sending takes a limited-use App Check token of its own
+  (`limitedUseAppCheckToken`), because the backend spends the token it accepts;
+  it also allows an address 5 messages an hour.
+- **Failures.** An email that fails the check gets a line under its field. A
+  failed send has only three messages: fields refused (`E632`), no connection,
   and "try later" for everything else (App Check, the rate limit, the backend),
   so the page reveals nothing about the checks.
 - **Logs never carry the sender's name, email or message.**

@@ -2,10 +2,17 @@ import {AccountDeletionConfigReader} from "@/config/account_deletion_config";
 import {firebaseClientData} from "@/data/firebase_client_data";
 import {AccountSessionFailureCode} from "@/domain/account_session";
 import {AccountSessionError} from "@/domain/account_session_error";
-import {type ContactMessage} from "@/domain/contact_message";
+import {type ContactFormDefinition, ContactFormRules} from "@/domain/contact_form_definition";
+import {ContactFormLoadError} from "@/domain/contact_form_load_error";
+import type {ContactAnswers} from "@/domain/contact_message";
 import {ContactSendError, ContactSendFailureCode} from "@/domain/contact_send_error";
 
 const accountDeletionConfigReader = new AccountDeletionConfigReader();
+
+const contactFormRules = new ContactFormRules();
+
+// The backend's id of the form this page and the app's feedback page share.
+const FORM_ID = "feedback";
 
 // The backend's answer to a payload it refuses (InvalidRequestError).
 const INVALID_REQUEST_REASON = "E632";
@@ -17,10 +24,27 @@ export default class ContactApiRepositoryData {
     return accountDeletionConfigReader.readAccountDeletionConfig() !== null;
   }
 
-  // Sends the message to the backend's submitFeedback, which stores it in
-  // Firestore. App Check starts only here, so opening the page asks reCAPTCHA
-  // for nothing, and each message attests with a token of its own.
-  async sendAsync(message: ContactMessage, locale: string): Promise<void> {
+  // Reads the form's fields and text from the backend, so changing them takes no
+  // deploy. This starts App Check, so opening the page contacts reCAPTCHA.
+  async loadFormAsync(locale: string): Promise<ContactFormDefinition> {
+    const config = accountDeletionConfigReader.readAccountDeletionConfig();
+    if (config === null) {
+      throw new ContactFormLoadError("The Firebase settings are missing.");
+    }
+    const client = await firebaseClientData.loadFirebaseClient(config);
+    const form = contactFormRules.parseContactForm(
+      await client.call("getForm", {formId: FORM_ID, locale: contactFormRules.toFormLocale(locale)}),
+    );
+    if (form === null) {
+      throw new ContactFormLoadError("The form definition is not one this page can draw.");
+    }
+    return form;
+  }
+
+  // Sends the answers to the backend's submitFeedback, which stores them in
+  // Firestore. Each message attests with a single-use App Check token of its
+  // own.
+  async sendAsync(answers: ContactAnswers, locale: string): Promise<void> {
     const config = accountDeletionConfigReader.readAccountDeletionConfig();
     if (config === null) {
       throw new ContactSendError(ContactSendFailureCode.Unavailable);
@@ -29,14 +53,7 @@ export default class ContactApiRepositoryData {
       const client = await firebaseClientData.loadFirebaseClient(config);
       await client.call(
         "submitFeedback",
-        {
-          category: message.category,
-          message: message.message,
-          email: message.email,
-          name: message.name,
-          device: message.device,
-          locale,
-        },
+        {...Object.fromEntries(answers), locale},
         {limitedUseAppCheckToken: true},
       );
     } catch (error) {

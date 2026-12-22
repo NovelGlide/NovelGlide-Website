@@ -112,3 +112,25 @@ describe("parseAccountDeletionConfig", () => {
     }
   });
 });
+
+describe("classifyAppCheckError", () => {
+  function createError(code: string) {
+    return Object.assign(new Error(code), {code});
+  }
+
+  it("is a connection failure when the token request got no answer, or the page is offline", () => {
+    assert.equal(accountSessionRules.classifyAppCheckError(createError("appCheck/fetch-network-error"), true), "network");
+    assert.equal(accountSessionRules.classifyAppCheckError(createError("appCheck/recaptcha-error"), false), "network");
+  });
+
+  it("is unavailable when App Check refused", () => {
+    assert.equal(accountSessionRules.classifyAppCheckError(createError("appCheck/fetch-status-error"), true), "unavailable");
+    assert.equal(accountSessionRules.classifyAppCheckError(createError("appCheck/throttled"), true), "unavailable");
+  });
+
+  it("leaves any other error alone", () => {
+    for (const error of [new TypeError("x"), createError("functions/internal"), createError("auth/timeout"), null, "appCheck/x"]) {
+      assert.equal(accountSessionRules.classifyAppCheckError(error, true), null);
+    }
+  });
+});
