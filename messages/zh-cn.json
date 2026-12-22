@@ -50,6 +50,7 @@
     "errorNetwork": "无法发送。请检查网络后再试一次。",
     "errorUnavailable": "无法发送，请稍后再试。",
     "unconfigured": "联系表单尚未配置，目前无法发送消息。",
+    "emailInvalid": "请输入有效的电子邮件地址。",
     "loadFailed": "无法加载联系表单。",
     "offlineBody": "连上网络后将显示联系表单。"
   },

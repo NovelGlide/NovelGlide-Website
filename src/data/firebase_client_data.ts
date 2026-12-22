@@ -133,6 +133,11 @@ export class FirebaseClientData {
             {code: error.code, details: error.details},
           );
         }
+        // A limited-use token that can't be fetched is thrown as App Check's own error.
+        const appCheckFailure = accountSessionRules.classifyAppCheckError(error, navigator.onLine);
+        if (appCheckFailure !== null) {
+          throw new AccountSessionError(appCheckFailure);
+        }
         throw error;
       } finally {
         clearTimeout(timer);

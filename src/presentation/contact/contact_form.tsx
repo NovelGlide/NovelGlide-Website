@@ -37,7 +37,8 @@ export default function ContactForm() {
     let loaded: ContactFormView;
     try {
       loaded = {kind: "ready", form: await contactApiRepository.loadFormAsync(locale)};
-    } catch {
+    } catch (error) {
+      console.warn("The contact form could not be loaded.", error);
       loaded = {kind: navigator.onLine ? "failed" : "offline"};
     }
     if (id === loadId.current) {

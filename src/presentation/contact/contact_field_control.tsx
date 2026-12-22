@@ -37,18 +37,20 @@ interface ControlProps<Field extends ContactField> {
   answer: ContactAnswer | undefined;
   onChange: (answer: ContactAnswer) => void;
   disabled: boolean;
+  // The last attempt to send found this field wrong.
+  isInvalid: boolean;
 }
 
 // One field of the form: its title, the control its type asks for and its
 // description.
-export default function ContactFieldControl({field, answer, onChange, disabled}: ControlProps<ContactField>) {
+export default function ContactFieldControl({field, answer, onChange, disabled, isInvalid}: ControlProps<ContactField>) {
   switch (field.type) {
     case ContactFieldType.Single:
     case ContactFieldType.Multiple:
-      return <ChoiceControl field={field} answer={answer} onChange={onChange} disabled={disabled}/>;
+      return <ChoiceControl field={field} answer={answer} onChange={onChange} disabled={disabled} isInvalid={isInvalid}/>;
     case ContactFieldType.Text:
     case ContactFieldType.Email:
-      return <TextControl field={field} answer={answer} onChange={onChange} disabled={disabled}/>;
+      return <TextControl field={field} answer={answer} onChange={onChange} disabled={disabled} isInvalid={isInvalid}/>;
   }
 }
 
@@ -59,7 +61,7 @@ function OptionalMark({field}: {field: ContactField}) {
 
 // The options as the app's chips: a radio group for one choice, checkboxes for
 // several.
-function ChoiceControl({field, answer, onChange, disabled}: ControlProps<ContactSingleField | ContactMultipleField>) {
+function ChoiceControl({field, answer, onChange, disabled, isInvalid}: ControlProps<ContactSingleField | ContactMultipleField>) {
   const id = useId();
   const isMultiple = field.type === ContactFieldType.Multiple;
   const selected = typeof answer === "string" ? [answer] : (answer ?? []);
@@ -86,6 +88,7 @@ function ChoiceControl({field, answer, onChange, disabled}: ControlProps<Contact
         role={isMultiple ? "group" : "radiogroup"}
         aria-labelledby={`${id}-title`}
         aria-describedby={descriptionId}
+        aria-invalid={isInvalid}
         className="flex flex-wrap gap-2"
       >
         {field.options.map(({code, label}) => {
@@ -111,7 +114,7 @@ function ChoiceControl({field, answer, onChange, disabled}: ControlProps<Contact
   );
 }
 
-function TextControl({field, answer, onChange, disabled}: ControlProps<ContactTextField | ContactEmailField>) {
+function TextControl({field, answer, onChange, disabled, isInvalid}: ControlProps<ContactTextField | ContactEmailField>) {
   const t = useTranslations("Contact");
   const id = useId();
   const value = typeof answer === "string" ? answer : "";
@@ -119,7 +122,9 @@ function TextControl({field, answer, onChange, disabled}: ControlProps<ContactTe
   const isEmail = field.type === ContactFieldType.Email;
   const autoComplete = isEmail ? "email" : field.id === NAME_FIELD_ID ? "nickname" : undefined;
   const descriptionId = field.description === null ? null : `${id}-description`;
+  const errorId = isInvalid && isEmail ? `${id}-error` : null;
   const countId = isMultiline ? `${id}-count` : null;
+  const inputClass = `${INPUT_CLASS} aria-invalid:border-error aria-invalid:focus:border-error aria-invalid:focus:ring-error`;
   const shared = {
     id,
     name: field.id,
@@ -127,7 +132,8 @@ function TextControl({field, answer, onChange, disabled}: ControlProps<ContactTe
     maxLength: field.maxLength,
     value,
     disabled,
-    "aria-describedby": [descriptionId, countId].filter((describedBy) => describedBy !== null).join(" ") || undefined,
+    "aria-invalid": isInvalid,
+    "aria-describedby": [errorId, descriptionId, countId].filter((describedBy) => describedBy !== null).join(" ") || undefined,
   };
 
   return (
@@ -137,14 +143,14 @@ function TextControl({field, answer, onChange, disabled}: ControlProps<ContactTe
         <OptionalMark field={field}/>
       </label>
       {isMultiline ? (
-        <textarea {...shared} rows={7} onChange={(event) => onChange(event.target.value)} className={`${INPUT_CLASS} resize-y`}/>
+        <textarea {...shared} rows={7} onChange={(event) => onChange(event.target.value)} className={`${inputClass} resize-y`}/>
       ) : (
         <input
           {...shared}
           type={isEmail ? "email" : "text"}
           autoComplete={autoComplete}
           onChange={(event) => onChange(event.target.value)}
-          className={INPUT_CLASS}
+          className={inputClass}
         />
       )}
       {countId !== null && (
@@ -152,6 +158,7 @@ function TextControl({field, answer, onChange, disabled}: ControlProps<ContactTe
           {t("messageLength", {count: value.length, max: field.maxLength})}
         </p>
       )}
+      {errorId !== null && <p id={errorId} className="text-sm text-error">{t("emailInvalid")}</p>}
       {descriptionId !== null && <p id={descriptionId} className={DESCRIPTION_CLASS}>{field.description}</p>}
     </div>
   );

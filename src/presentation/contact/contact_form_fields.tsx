@@ -31,12 +31,16 @@ export default function ContactFormFields({form}: {form: ContactFormDefinition})
   const locale = useLocale();
 
   const [answers, setAnswers] = useState<ContactAnswers>(new Map());
+  // The fields the last attempt to send found wrong.
+  const [invalidIds, setInvalidIds] = useState<ReadonlySet<string>>(new Set());
   const [status, setStatus] = useState<ContactFormStatus>({kind: "idle"});
 
   const submitting = status.kind === "submitting";
   const canSend = !submitting && contactMessageParser.isComplete(form, answers);
 
   function setAnswer(fieldId: string, answer: ContactAnswer) {
+    // Its error goes once the reader changes the field.
+    setInvalidIds((current) => new Set([...current].filter((id) => id !== fieldId)));
     setAnswers((current) => new Map(current).set(fieldId, answer));
   }
 
@@ -47,17 +51,20 @@ export default function ContactFormFields({form}: {form: ContactFormDefinition})
       return;
     }
     const parsed = contactMessageParser.parseContactMessage(form, answers);
-    if (parsed === null) {
+    if (parsed.kind === "invalid") {
+      setInvalidIds(parsed.fieldIds);
       setStatus({kind: "failed", code: ContactSendFailureCode.Invalid});
       return;
     }
 
     setStatus({kind: "submitting"});
     try {
-      await contactApiRepository.sendAsync(parsed, locale);
+      await contactApiRepository.sendAsync(parsed.answers, locale);
       setStatus({kind: "sent"});
     } catch (error) {
       if (!(error instanceof ContactSendError)) {
+        // Never leave the form locked on "Sending", whatever went wrong.
+        setStatus({kind: "failed", code: ContactSendFailureCode.Unavailable});
         throw error;
       }
       setStatus({kind: "failed", code: error.code});
@@ -85,6 +92,7 @@ export default function ContactFormFields({form}: {form: ContactFormDefinition})
           answer={answers.get(field.id)}
           onChange={(answer) => setAnswer(field.id, answer)}
           disabled={submitting}
+          isInvalid={invalidIds.has(field.id)}
         />
       ))}
 

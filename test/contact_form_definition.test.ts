@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {describe, it} from "node:test";
 import {ContactFieldType, ContactFormRules} from "../src/domain/contact_form_definition.ts";
+import {supportedLocales} from "../src/i18n/support_locales.ts";
 
 const contactFormRules = new ContactFormRules();
 
@@ -61,7 +62,10 @@ describe("parseContactForm", () => {
 });
 
 describe("toFormLocale", () => {
-  it("names the page's locales the way the backend does", () => {
-    assert.deepEqual(["en", "ja", "zh-tw", "zh-cn"].map((locale) => contactFormRules.toFormLocale(locale)), ["en", "ja", "zh-Hant", "zh-Hans"]);
+  it("gives every locale of the site one the backend knows", () => {
+    assert.deepEqual(
+      new Map(supportedLocales.map((locale) => [locale, contactFormRules.toFormLocale(locale)])),
+      new Map([["en", "en"], ["zh-tw", "zh-Hant"], ["zh-cn", "zh-Hans"], ["ja", "ja"]]),
+    );
   });
 });

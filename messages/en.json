@@ -50,6 +50,7 @@
     "errorNetwork": "Couldn't send your message. Check your connection and try again.",
     "errorUnavailable": "Couldn't send your message. Try again later.",
     "unconfigured": "The contact form isn't set up on this site, so messages can't be sent.",
+    "emailInvalid": "Enter a valid email address.",
     "loadFailed": "Couldn't load the contact form.",
     "offlineBody": "The contact form will appear once you're back online."
   },

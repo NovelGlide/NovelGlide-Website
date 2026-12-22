@@ -29,14 +29,14 @@ export default class ContactApiRepositoryData {
   async loadFormAsync(locale: string): Promise<ContactFormDefinition> {
     const config = accountDeletionConfigReader.readAccountDeletionConfig();
     if (config === null) {
-      throw new ContactFormLoadError();
+      throw new ContactFormLoadError("The Firebase settings are missing.");
     }
     const client = await firebaseClientData.loadFirebaseClient(config);
     const form = contactFormRules.parseContactForm(
       await client.call("getForm", {formId: FORM_ID, locale: contactFormRules.toFormLocale(locale)}),
     );
     if (form === null) {
-      throw new ContactFormLoadError();
+      throw new ContactFormLoadError("The form definition is not one this page can draw.");
     }
     return form;
   }

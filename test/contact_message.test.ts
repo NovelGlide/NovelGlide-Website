@@ -29,8 +29,8 @@ function toAnswers(overrides: Record<string, ContactAnswer>) {
 
 // The cleaned answers by field id, null when the message is rejected.
 function parse(overrides: Record<string, ContactAnswer>): Record<string, ContactAnswer> | null {
-  const parsed = contactMessageParser.parseContactMessage(FORM, toAnswers(overrides));
-  return parsed === null ? null : Object.fromEntries(parsed);
+  const result = contactMessageParser.parseContactMessage(FORM, toAnswers(overrides));
+  return result.kind === "valid" ? Object.fromEntries(result.answers) : null;
 }
 
 describe("parseContactMessage", () => {
@@ -202,6 +202,11 @@ describe("parseContactMessage", () => {
       assert.equal(parse({category: ["bug"]}), null);
       assert.equal(parse({message: ["text"]}), null);
     });
+  });
+
+  it("names every field that is wrong", () => {
+    const answers = toAnswers({category: "", email: "mika@localhost", name: "Mika"});
+    assert.deepEqual(contactMessageParser.parseContactMessage(FORM, answers), {kind: "invalid", fieldIds: new Set(["category", "email"])});
   });
 
   it("rejects a required field left blank", () => {

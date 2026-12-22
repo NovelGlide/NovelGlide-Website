@@ -17,6 +17,12 @@ export type ContactAnswer = string | string[];
 // object already has keys of its own.
 export type ContactAnswers = ReadonlyMap<string, ContactAnswer>;
 
+export type ContactMessageResult =
+  // The cleaned answers, without the fields left blank.
+  | {kind: "valid"; answers: ContactAnswers}
+  // The fields that are missing, malformed or over their limit.
+  | {kind: "invalid"; fieldIds: ReadonlySet<string>};
+
 const contactFormRules = new ContactFormRules();
 
 // The address is used as a mailto: link to reply, so only characters with no
@@ -58,22 +64,20 @@ export class ContactMessageParser {
     });
   }
 
-  // Returns the cleaned answers, without the fields left blank, or null when any
-  // field is missing, malformed or over its limit. Text is NFC-normalized and
-  // stripped of controls and invisible formatting first; limits apply to what
-  // remains.
-  parseContactMessage(form: ContactFormDefinition, answers: ContactAnswers): ContactAnswers | null {
+  // Text is NFC-normalized and stripped of controls and invisible formatting
+  // before it is checked; limits apply to what remains.
+  parseContactMessage(form: ContactFormDefinition, answers: ContactAnswers): ContactMessageResult {
     const parsed = new Map<string, ContactAnswer>();
+    const invalidIds = new Set<string>();
     for (const field of form.fields) {
       const answer = this.parseAnswer(field, answers.get(field.id));
       if (answer === undefined || (answer === null && field.required)) {
-        return null;
-      }
-      if (answer !== null) {
+        invalidIds.add(field.id);
+      } else if (answer !== null) {
         parsed.set(field.id, answer);
       }
     }
-    return parsed;
+    return invalidIds.size === 0 ? {kind: "valid", answers: parsed} : {kind: "invalid", fieldIds: invalidIds};
   }
 
   // null for a field left blank, undefined for an answer that must reject the
