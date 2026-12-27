@@ -42,6 +42,7 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "worker/.cloudflare/**",
+      "worker/.wrangler/**",
       "next-env.d.ts",
     ],
   },

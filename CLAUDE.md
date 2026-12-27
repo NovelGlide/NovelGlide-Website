@@ -200,7 +200,7 @@ secret on this site for it. The app's feedback page sends to `submitFeedback` to
 
 Loosely mirrors the app's clean-architecture layering. Locale is **path-based**
 (`src/app/[locale]/…`, next-intl `localePrefix: 'as-needed'`, so `en` is
-prefix-free) — there is no locale cookie.
+prefix-free) — next-intl remembers the language a visitor chose in the `NEXT_LOCALE` cookie.
 
 - `src/app/[locale]/` — App Router pages (home, `privacy-policy/`, `blog/`, `contact/`, `account/`) +
   the root layout. `sitemap.ts` / `robots.ts` sit at `src/app/`.

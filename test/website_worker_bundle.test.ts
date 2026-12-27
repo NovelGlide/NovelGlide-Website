@@ -121,4 +121,9 @@ describe("the bundled Worker", () => {
       assert.equal(/NEXT_LOCALE=([^;]+)/.exec(response.headers.get("set-cookie") ?? "")?.[1], storedLanguage);
     });
   }
+
+  it("answers a request that has a body", async () => {
+    const response = await worker.fetch(new Request(`${ORIGIN}/contact`, {method: "POST", body: "a=1"}));
+    assert.equal(await response.text(), "/en/contact");
+  });
 });

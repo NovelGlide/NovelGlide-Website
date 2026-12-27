@@ -59,17 +59,35 @@ jobs:
       IS_PREVIEW: ${{ github.event_name == 'pull_request' }}
       WRANGLER_SEND_METRICS: "false"
     steps:
-      - name: Check the Cloudflare secrets
+      # A missing NEXT_PUBLIC_* value wouldn't fail the build: the account and
+      # contact pages would just say they aren't set up.
+      - name: Check the secrets
         id: secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_WORKERS_SUBDOMAIN: ${{ secrets.CLOUDFLARE_WORKERS_SUBDOMAIN }}
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ secrets.NEXT_PUBLIC_FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ secrets.NEXT_PUBLIC_FIREBASE_APP_ID }}
+          NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY }}
+          NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID }}
+          NEXT_PUBLIC_APPLE_SERVICES_ID: ${{ secrets.NEXT_PUBLIC_APPLE_SERVICES_ID }}
+          NEXT_PUBLIC_GA_ID: ${{ secrets.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN: ${{ secrets.NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN }}
         run: |
+          names=(CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
+            NEXT_PUBLIC_FIREBASE_API_KEY NEXT_PUBLIC_FIREBASE_PROJECT_ID NEXT_PUBLIC_FIREBASE_APP_ID
+            NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID NEXT_PUBLIC_APPLE_SERVICES_ID)
+          if [ "$IS_PREVIEW" = "true" ]; then
+            names+=(CLOUDFLARE_WORKERS_SUBDOMAIN NEXT_PUBLIC_APPCHECK_DEBUG_TOKEN)
+          else
+            names+=(NEXT_PUBLIC_GA_ID)
+          fi
           missing=()
-          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing+=(CLOUDFLARE_API_TOKEN)
-          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || missing+=(CLOUDFLARE_ACCOUNT_ID)
-          [ "$IS_PREVIEW" != "true" ] || [ -n "$CLOUDFLARE_WORKERS_SUBDOMAIN" ] || missing+=(CLOUDFLARE_WORKERS_SUBDOMAIN)
+          for name in "${names[@]}"; do
+            [ -n "${!name}" ] || missing+=("$name")
+          done
           if [ ${#missing[@]} -eq 0 ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           elif [ "$IS_PREVIEW" = "true" ]; then

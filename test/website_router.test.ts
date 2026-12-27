@@ -48,7 +48,6 @@ describe("WebsiteRouter", () => {
       ["/index.txt", "/en.txt"],
       ["/blog.txt", "/en/blog.txt"],
       ["/blog/rss.xml", "/en/blog/rss.xml"],
-      ["/en.txt", "/en.txt"],
       ["/ja.txt", "/ja.txt"],
       ["/ja/blog.txt", "/ja/blog.txt"],
       ["/zh-tw/blog/rss.xml", "/zh-tw/blog/rss.xml"],
@@ -57,6 +56,18 @@ describe("WebsiteRouter", () => {
     for (const [path, servedPath] of servedPaths) {
       const response = await buildRouter().handleAsync(new Request(ORIGIN + path));
       assert.equal(await response.text(), servedPath, path);
+    }
+  });
+
+  it("takes the default language's prefix off a language switch", async () => {
+    const targets = new Map([
+      ["/en.txt?_rsc=1", "/index.txt?_rsc=1"],
+      ["/en/blog.txt?_rsc=1", "/blog.txt?_rsc=1"],
+    ]);
+    for (const [path, target] of targets) {
+      const response = await buildRouter().handleAsync(new Request(ORIGIN + path));
+      assert.equal(response.status, 307, path);
+      assert.equal(response.headers.get("location"), ORIGIN + target);
     }
   });
 

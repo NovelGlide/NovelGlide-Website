@@ -11,6 +11,7 @@ const movedPaths = new Map<string, string>([
 
 const localePathPattern = new RegExp(`^(/(?:${supportedLocales.join("|")}))?(/.*)?$`);
 const localeHomeDataPattern = new RegExp(`^/(?:${supportedLocales.join("|")})\\.txt$`);
+const defaultLocaleDataPattern = new RegExp(`^/${defaultLocale}(/.+)?\\.txt$`);
 
 // The built site's files. An interface, so a test can stand in for Cloudflare.
 export interface AssetSource {
@@ -35,21 +36,27 @@ export class WebsiteRouter {
     // "//other.site" would leave this one.
     const path = url.pathname.replace(/\/{2,}/g, "/").replace(/(.)\/$/, "$1");
     if (path !== url.pathname) {
-      return this.redirect(url, path);
+      return this.redirect(url, path, 308);
     }
     const [, prefix = "", pathname = ""] = localePathPattern.exec(path) ?? [];
     const movedPath = movedPaths.get(pathname);
     if (movedPath !== undefined) {
-      return this.redirect(url, prefix + movedPath);
+      return this.redirect(url, prefix + movedPath, 308);
     }
     if (/\.[a-z0-9]+$/i.test(path)) {
+      const defaultLocaleData = defaultLocaleDataPattern.exec(path);
+      if (defaultLocaleData !== null) {
+        // Switching to the default language asks for "/en/blog"; the redirect
+        // is what makes the browser show "/blog" instead.
+        return this.redirect(url, `${defaultLocaleData[1] ?? "/index"}.txt`, 307);
+      }
       return this.serveFileAsync(request, url, prefix, path);
     }
     return this.servePageAsync(request);
   }
 
   private async servePageAsync(request: Request): Promise<Response> {
-    const decision = this._localeMiddleware(new NextRequest(request));
+    const decision = this._localeMiddleware(new NextRequest(request.url, {headers: request.headers}));
     if (decision.headers.has("location")) {
       return decision;
     }
@@ -77,9 +84,9 @@ export class WebsiteRouter {
     return this._assets.fetch(new Request(target, request));
   }
 
-  private redirect(url: URL, pathname: string): Response {
+  private redirect(url: URL, pathname: string, status: 307 | 308): Response {
     const target = new URL(url);
     target.pathname = pathname;
-    return new Response(null, {status: 308, headers: {location: target.href}});
+    return new Response(null, {status, headers: {location: target.href}});
   }
 }
