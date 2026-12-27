@@ -7,7 +7,7 @@ const compat = new FlatCompat({
 
 // The shared rules govern the app's TypeScript. The config files stay on the
 // Next rules alone.
-const appFiles = ["src/**/*.{ts,tsx}", "test/**/*.ts", "*.ts"];
+const appFiles = ["src/**/*.{ts,tsx}", "test/**/*.ts", "tool/**/*.ts", "worker/**/*.ts", "*.ts"];
 
 const sharedNamingOptions =
   kaiTw.configs.next[0].rules["@typescript-eslint/naming-convention"].slice(1);
@@ -27,6 +27,8 @@ const foreignPropertyNames = [
   // Environment variables
   "NEXT_PUBLIC_[A-Z_]+",
   "FIREBASE_APPCHECK_DEBUG_TOKEN",
+  // esbuild's `define`, for the Node variable it replaces in the Worker
+  "__dirname",
   // React
   "__html",
 ];
@@ -39,6 +41,7 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      "worker/.cloudflare/**",
       "next-env.d.ts",
     ],
   },
@@ -59,7 +62,7 @@ const eslintConfig = [
   {
     // Names that an outside API fixes: the Google and Apple
     // payloads, the analytics query keys, the environment
-    // variables and the one React prop that holds raw HTML. ESLint takes a
+    // variables, a name esbuild replaces and the one React prop that holds raw HTML. ESLint takes a
     // rule's options whole, so the shared ones are repeated, then these.
     files: appFiles,
     rules: {

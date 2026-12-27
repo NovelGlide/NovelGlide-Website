@@ -1,6 +1,6 @@
 // Client-side settings for the account pages. Every value is public
-// (inlined into the browser bundle) but kept in Vercel env rather than the repo,
-// so this public repository names no Firebase project.
+// (inlined into the browser bundle) but kept in GitHub environment secrets
+// rather than the repo, so this public repository names no Firebase project.
 
 import {ApiEnvironment} from "../domain/api_environment.ts";
 

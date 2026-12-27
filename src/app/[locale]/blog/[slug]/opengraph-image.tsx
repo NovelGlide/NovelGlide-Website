@@ -1,10 +1,17 @@
+import {readFile} from "node:fs/promises";
+import {join} from "node:path";
 import {ImageResponse} from "next/og";
 import {SITE_URL} from "@/config/site";
 import {blogRepository} from "@/domain/blog_repository";
+import {OgCardError} from "@/domain/og_card_error";
 
 export const alt = "NovelGlide Blog";
 export const size = {width: 1200, height: 630};
 export const contentType = "image/png";
+
+// Drawn once by the build. Whatever a card needs and can't be read fails the
+// build, so a card without its title never ships.
+export const dynamic = "force-static";
 
 const LABEL = "NovelGlide Blog";
 const BACKGROUND = "linear-gradient(135deg, #1c1917 0%, #44403c 100%)";
@@ -17,81 +24,70 @@ const FONT_FAMILY_BY_LOCALE: Record<string, string> = {
   "zh-cn": "Noto Sans SC",
 };
 
+type CardParams = {locale: string; slug: string};
+type Props = {params: Promise<CardParams>};
+
 class OgCards {
+  // One card per post file.
+  async listCardParamsAsync(): Promise<CardParams[]> {
+    const posts = await blogRepository.getPublishedPosts();
+    return posts.map(({locale, slug}) => ({locale, slug}));
+  }
+
   // Fetch a Google Fonts subset covering exactly `text`, in a Satori-compatible
-  // format (ttf/otf — Satori cannot read woff2). Returns null on any failure so
-  // the caller degrades instead of throwing.
-  async loadFontAsync(locale: string, text: string): Promise<ArrayBuffer | null> {
+  // format (ttf/otf — Satori cannot read woff2).
+  async loadFontAsync(locale: string, text: string): Promise<ArrayBuffer> {
     const family = FONT_FAMILY_BY_LOCALE[locale] ?? "Noto Sans";
     const url =
       `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, "+")}` +
       `:wght@700&text=${encodeURIComponent(text)}`;
-    try {
-      const css = await (await fetch(url)).text();
-      const match = css.match(/src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/);
-      if (!match) {
-        return null;
-      }
-      return await (await fetch(match[1])).arrayBuffer();
-    } catch {
-      return null;
+    const css = await (await this.fetchFileAsync(url)).text();
+    const match = /src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/.exec(css);
+    if (match === null) {
+      throw new OgCardError(`Google Fonts returned no usable font for ${family}`);
     }
+    return (await this.fetchFileAsync(match[1])).arrayBuffer();
+  }
+
+  // An image as a data URL. The site's own files are read from public/, since
+  // the build may be the first one to hold them.
+  async loadImageAsync(url: string): Promise<string> {
+    if (url.startsWith(`${SITE_URL}/`)) {
+      const file = await readFile(join(process.cwd(), "public", url.slice(SITE_URL.length)));
+      return this.buildDataUrl(file, url.endsWith(".png") ? "image/png" : "image/jpeg");
+    }
+    const response = await this.fetchFileAsync(url);
+    return this.buildDataUrl(
+      Buffer.from(await response.arrayBuffer()),
+      response.headers.get("content-type") ?? "image/jpeg",
+    );
+  }
+
+  private async fetchFileAsync(url: string): Promise<Response> {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new OgCardError(`HTTP ${response.status} for ${url}`);
+    }
+    return response;
+  }
+
+  private buildDataUrl(file: Buffer, mimeType: string): string {
+    return `data:${mimeType};base64,${file.toString("base64")}`;
   }
 
   // Full-bleed card that just shows the post's cover image.
-  coverCard(coverUrl: string): ImageResponse {
+  buildCoverCard(cover: string): ImageResponse {
     return new ImageResponse(
       (
         <div style={{display: "flex", width: "100%", height: "100%", background: BACKGROUND}}>
-          <img src={coverUrl} alt="" width={size.width} height={size.height} style={{objectFit: "cover"}}/>
+          <img src={cover} alt="" width={size.width} height={size.height} style={{objectFit: "cover"}}/>
         </div>
       ),
       size,
     );
   }
 
-  // Icon-only branded card — the text-less fallback (needs no font).
-  iconCard(): ImageResponse {
-    return new ImageResponse(
-      (
-        <div
-          style={{
-            display: "flex",
-            width: "100%",
-            height: "100%",
-            alignItems: "center",
-            justifyContent: "center",
-            background: BACKGROUND,
-          }}
-        >
-          <img src={ICON_URL} alt="" width={220} height={220} style={{borderRadius: 52}}/>
-        </div>
-      ),
-      size,
-    );
-  }
-}
-
-const ogCards = new OgCards();
-
-type Props = {params: Promise<{locale: string; slug: string}>};
-
-export default async function OpengraphImage({params}: Props): Promise<ImageResponse> {
-  try {
-    const {locale, slug} = await params;
-    const post = await blogRepository.getPost(slug, locale);
-
-    // A real cover beats a generated card — bake it into our own PNG.
-    if (post?.coverUrl) {
-      return ogCards.coverCard(post.coverUrl);
-    }
-
-    const title = post?.title ?? LABEL;
-    const font = await ogCards.loadFontAsync(locale, `${title}${LABEL}`);
-    if (!font) {
-      return ogCards.iconCard();
-    }
-
+  buildTitleCard(title: string, icon: string, font: ArrayBuffer): ImageResponse {
     return new ImageResponse(
       (
         <div
@@ -108,7 +104,7 @@ export default async function OpengraphImage({params}: Props): Promise<ImageResp
           }}
         >
           <div style={{display: "flex", alignItems: "center", gap: "20px", fontSize: 34, color: "#d6d3d1"}}>
-            <img src={ICON_URL} alt="" width={64} height={64} style={{borderRadius: 16}}/>
+            <img src={icon} alt="" width={64} height={64} style={{borderRadius: 16}}/>
             <span>{LABEL}</span>
           </div>
           <div style={{display: "flex", fontSize: 76, fontWeight: 700, lineHeight: 1.15}}>
@@ -121,11 +117,28 @@ export default async function OpengraphImage({params}: Props): Promise<ImageResp
         fonts: [{name: "Brand", data: font, weight: 700, style: "normal"}],
       },
     );
-  } catch {
-    // Last-resort: a pure gradient — no font, no remote image, cannot fail.
-    return new ImageResponse(
-      <div style={{display: "flex", width: "100%", height: "100%", background: BACKGROUND}}/>,
-      size,
-    );
   }
+}
+
+const ogCards = new OgCards();
+
+export const generateStaticParams = ogCards.listCardParamsAsync.bind(ogCards);
+
+export default async function OpengraphImage({params}: Props): Promise<ImageResponse> {
+  const {locale, slug} = await params;
+  const post = await blogRepository.getPost(slug, locale);
+  if (post === null) {
+    throw new OgCardError(`No post ${slug} in ${locale}`);
+  }
+
+  // A real cover beats a generated card — bake it into our own PNG.
+  if (post.coverUrl !== null) {
+    return ogCards.buildCoverCard(await ogCards.loadImageAsync(post.coverUrl));
+  }
+
+  const [icon, font] = await Promise.all([
+    ogCards.loadImageAsync(ICON_URL),
+    ogCards.loadFontAsync(locale, `${post.title}${LABEL}`),
+  ]);
+  return ogCards.buildTitleCard(post.title, icon, font);
 }

@@ -90,7 +90,7 @@ export default function AccountPanel() {
     }
   }, []);
 
-  // Not set up (a checkout without the Vercel env): nothing can sign in.
+  // Not set up (a checkout without the build env): nothing can sign in.
   if (CONFIG === null) {
     return <Notice tone={NoticeTone.Neutral} icon={Info} title={tAccount("notYetAvailable")}/>;
   }

@@ -2,16 +2,17 @@
   "name": "novelglide",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "worker"
+  ],
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
-    "start": "next start",
+    "build": "next build --turbopack && node --experimental-transform-types --disable-warning=ExperimentalWarning tool/build_images.ts",
     "lint": "eslint --max-warnings 0",
+    "typecheck": "next typegen && tsc --noEmit && tsc -p worker",
     "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test \"test/**/*.test.ts\""
   },
   "dependencies": {
-    "@vercel/analytics": "^1.5.0",
-    "@vercel/speed-insights": "^1.2.0",
     "firebase": "^13.5.0",
     "lucide-react": "^0.544.0",
     "next": "^15.5.29",
@@ -31,8 +32,10 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "esbuild": "^0.28.0",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "sharp": "^0.34.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
