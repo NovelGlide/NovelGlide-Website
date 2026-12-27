@@ -15,7 +15,8 @@ name: deploy
 #   CLOUDFLARE_WORKERS_SUBDOMAIN  `preview` only; the account's workers.dev name
 #
 # A preview build carries an App Check debug token, so its address must stay
-# behind Cloudflare Access. It is never printed: GitHub masks the subdomain.
+# behind Cloudflare Access. No workers.dev address is ever printed: these logs
+# are public, and cf names the version's address, so its output is filtered.
 
 on:
   push:
@@ -152,7 +153,10 @@ jobs:
         run: |
           args=(--tag "${SHA::12}")
           if [ "$IS_PREVIEW" = "true" ]; then args+=(--preview-alias preview); fi
-          npx cf workers versions create "${args[@]}"
+          # Without pipefail, a failed upload would pass as sed's success.
+          set -o pipefail
+          npx cf workers versions create "${args[@]}" 2>&1 |
+            sed -E 's#[^ /]+\.workers\.dev#(address hidden)#g'
           version=$(jq -r 'select(.type == "version-upload") | .version_id' "$WRANGLER_OUTPUT_FILE_PATH")
           if [ -z "$version" ] || [ "$version" = "null" ]; then
             echo "::error::cf reported no version id."
