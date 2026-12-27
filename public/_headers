@@ -9,3 +9,9 @@
 
 /*/blog/rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+# Cloudflare adds scripts of its own (bot detection, page statistics) to HTML,
+# but not to a response it may not transform. This page's address holds a
+# reader's request code, so nothing else may run on it.
+/*/account/delete/status
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
