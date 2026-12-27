@@ -9,6 +9,9 @@ export default defineConfig({
     entrypoint: "index.ts",
     workersDev: false,
     previewUrls: true,
+    // A Custom Domain: Cloudflare keeps its DNS record and certificate. A deploy
+    // from GitHub doesn't apply this; `npx cf workers triggers deploy` does.
+    domains: ["novelglide.kai-wu.net"],
     assets: {
       htmlHandling: "drop-trailing-slash",
       notFoundHandling: "404-page",

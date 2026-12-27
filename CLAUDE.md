@@ -30,6 +30,10 @@ same path to one preview address that every PR shares, behind Cloudflare Access.
   It is an npm workspace of its own because `cf` won't run in a folder whose
   `package.json` lists Next.js. `cf` bundles through `wrangler`, so both are
   installed.
+- **The address** is a Custom Domain of the Worker (`domains` in
+  `worker/cloudflare.config.ts`), so Cloudflare keeps its DNS record and
+  certificate. The workflow never touches it; after changing `domains`, someone
+  with access to the zone runs `npx cf workers triggers deploy` in `worker/`.
 - **Pictures**: `next/image` can't resize in an export, so
   `tool/build_images.ts` writes every PNG in `public/` as WebP in each width of
   `src/config/image_widths.ts`. Add pictures as PNG (a test checks it).
