@@ -5,6 +5,9 @@ import {SITE_URL} from "@/config/site";
 import type {BlogPostMeta} from "@/domain/blog_post";
 import {blogRepository} from "@/domain/blog_repository";
 
+// Written once by the build: the site is exported as static files.
+export const dynamic = "force-static";
+
 const alternatesBuilder = new AlternatesBuilder();
 
 // Dynamic sitemap (replaces next-sitemap): reuses BlogRepository so blog posts

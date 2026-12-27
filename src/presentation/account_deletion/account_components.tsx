@@ -22,7 +22,7 @@ const googleIdentityData = new GoogleIdentityData();
 
 const alternatesBuilder = new AlternatesBuilder();
 
-// Inlined at build time; null in a checkout without the Vercel env.
+// Inlined at build time; null in a checkout without the build env.
 export const CONFIG = accountDeletionConfigReader.readAccountDeletionConfig();
 
 // A cancelled sign-in is not a failure to report, so it never reaches a step.

@@ -13,7 +13,7 @@ import Script from "next/script";
 // The result is aggregate, cookieless pings — no individual is tracked across
 // sessions or devices, and no cookie-consent banner is required.
 //
-// Inert until `NEXT_PUBLIC_GA_ID` is set (in the Vercel project env). Without it
+// Inert until `NEXT_PUBLIC_GA_ID` is set (in the production build env). Without it
 // this renders nothing, so committing it does not turn on any tracking.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 

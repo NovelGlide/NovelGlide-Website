@@ -5,34 +5,50 @@
 NovelGlide's public marketing + privacy site — the human-facing web
 presence for the NovelGlide EPUB reader app (the app itself lives in its own
 repository). Next.js 15 (App Router) + React 19
-+ next-intl, hosted on **Vercel at `https://novelglide.kai-wu.net`**.
++ next-intl, hosted on **Cloudflare Workers at `https://novelglide.kai-wu.net`**.
 
 **The store listings' privacy-policy URL points at this site** (the
-Vercel page), not at any CDN or raw markdown host. That indirection is
+page here), not at any CDN or raw markdown host. That indirection is
 deliberate — see §Privacy Content Is Not In This Repo: the content source
 behind the page can move without ever touching a store setting.
 
 ## Deploy
 
-**Push to `main` → GitHub Actions deploys to production on Vercel**
-(`.github/workflows/deploy.yml`); there is no manual deploy step. A deploy
-waits for the tests and lint, so `vercel.json` turns Vercel's Git integration
-off (`git.deploymentEnabled: false`) and the workflow uploads the source with
-the Vercel CLI. The **build still runs on Vercel** with the project's env
-(Sensitive values included), so never switch to `vercel build` +
-`--prebuilt` in CI: `vercel pull` returns Sensitive values empty. Every PR gets a preview deployment; its URL is
-posted on the PR. The workflow needs the repository secret `VERCEL_TOKEN`,
-plus `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository secrets or
-variables (the ids are not secret); without them a PR skips its preview
-and a push to `main` fails loudly. Both workflows run on GitHub-hosted
-`ubuntu-latest`; a PR from a fork runs the tests and lint but never deploys
-(it gets no secrets). The project config lives in the Vercel
-dashboard; `vercel.json` holds nothing else.
+**Push to `main` → GitHub Actions deploys to production on Cloudflare
+Workers** (`.github/workflows/deploy.yml`); there is no manual deploy step. A
+deploy waits for the tests, lint and type checks, then builds on the runner and
+uploads with the `cf` CLI (not `wrangler`; Kai, 2026-12-27). A PR goes down the
+same path to one preview address that every PR shares, behind Cloudflare Access.
+
+- **The site is static files.** `next build` exports to `out/`
+  (`output: "export"`, production builds only), and Cloudflare serves them.
+  Nothing of Next.js runs on the server, so a page can't read a request, and a
+  file that has to be made (OG cards, RSS, sitemap) is made by the build.
+- **`worker/` is the small Worker in front**: languages (the site's own
+  `src/middleware.ts`), the old `/delete-account` addresses, slashes. What it
+  imports from `src/` uses relative paths, as its bundler doesn't know `@/`.
+  It is an npm workspace of its own because `cf` won't run in a folder whose
+  `package.json` lists Next.js. `cf` bundles through `wrangler`, so both are
+  installed.
+- **Pictures**: `next/image` can't resize in an export, so
+  `tool/build_images.ts` writes every PNG in `public/` as WebP in each width of
+  `src/config/image_widths.ts`. Add pictures as PNG (a test checks it).
+- **Response headers** are in `public/_headers`, not in Next's config.
+- **Never print or post the preview address**: this repo and its logs are
+  public, and a preview build holds an App Check debug token. The workflow
+  stops when Access doesn't guard the address.
+- **Build settings** are secrets of the GitHub environments `production` and
+  `preview`, listed at the top of the workflow. Only a build with
+  `SITE_ENV=production` calls the production backend. A PR from a fork gets
+  no secrets, so it runs the checks alone.
 
 - `npm run dev` — local dev server (`next dev --turbopack`, port 3000).
-- `npm run build` — `next build --turbopack`. Sitemap + robots are **native
-  routes** (`src/app/sitemap.ts` / `robots.ts`), not a post-build step —
-  `next-sitemap` was removed.
+- `npm run build` — `next build --turbopack`, then the pictures; the site is in
+  `out/`. Sitemap + robots are **native routes** (`src/app/sitemap.ts` /
+  `robots.ts`).
+- `npx cf dev` in `worker/` — the built `out/` behind the Worker, as in
+  production.
+- `npm run typecheck` — the site and `worker/`.
 - `npm run lint` — eslint, with the shared `@kai-tw/eslint-config` (§Code style).
 - `npm test` — unit tests under `test/`, run by Node's built-in runner with
   `--experimental-transform-types` (no test framework; enums need the
@@ -89,7 +105,7 @@ to confuse:
 
 | Host | Platform | Role |
 |---|---|---|
-| `novelglide.kai-wu.net` | Vercel (**this repo**) | human-facing marketing + privacy page; the store privacy URL points here |
+| `novelglide.kai-wu.net` | Cloudflare Workers (**this repo**) | human-facing marketing + privacy page; the store privacy URL points here |
 | `novelglide-cdn.kai-wu.net` | Cloudflare R2 | app + this site fetch shared content (privacy docs, OPDS catalog, brand fonts) from here |
 | `novelglide.github.io` | GitHub Pages | legacy shared-content host — **being retired** (content migrated to R2) |
 
@@ -143,9 +159,8 @@ before writing or editing one.
   `BlogRepository`, per-URL hreflang), per-locale RSS at
   `/[locale]/blog/rss.xml`, and generated OG cards via
   `[slug]/opengraph-image.tsx` (cover-if-present else a title card; CJK titles
-  load a per-locale Noto subset). The OG card renders on request and reads the
-  post files then, so `next.config.ts` ships `content/blog/` with the server
-  functions (`outputFileTracingIncludes`).
+  load a per-locale Noto subset). The build draws the cards, and fails when a
+  font or cover can't be read.
 
 ## Contact Form (backend-backed, write-only)
 
@@ -185,7 +200,7 @@ secret on this site for it. The app's feedback page sends to `submitFeedback` to
 
 Loosely mirrors the app's clean-architecture layering. Locale is **path-based**
 (`src/app/[locale]/…`, next-intl `localePrefix: 'as-needed'`, so `en` is
-prefix-free) — there is no locale cookie.
+prefix-free) — next-intl remembers the language a visitor chose in the `NEXT_LOCALE` cookie.
 
 - `src/app/[locale]/` — App Router pages (home, `privacy-policy/`, `blog/`, `contact/`, `account/`) +
   the root layout. `sitemap.ts` / `robots.ts` sit at `src/app/`.
@@ -200,8 +215,8 @@ prefix-free) — there is no locale cookie.
   tag list, loading / error states).
 - `src/i18n/` — next-intl routing (`routing.ts`, `navigation.ts`,
   `request.ts`, `support_locales.ts`) + `alternates.ts` (the canonical /
-  hreflang builder) + `manual_url_builder.ts` (R2 URL builder). `middleware.ts` is at
-  the repo root.
+  hreflang builder) + `manual_url_builder.ts` (R2 URL builder). `middleware.ts` is
+  in `src/`.
 - `src/config/site.ts` — the canonical production origin (`SITE_URL`).
 - `docs/` — notes the code can't carry (`blog-writing-style.md`).
 - `content/blog/` — the blog posts (§Blog).

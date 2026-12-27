@@ -22,7 +22,7 @@ const alternatesBuilder = new AlternatesBuilder();
 
 const deletionRequestStatusRules = new DeletionRequestStatusRules();
 
-// Inlined at build time; null in a checkout without the Vercel env.
+// Inlined at build time; null in a checkout without the build env.
 const CONFIG = accountDeletionConfigReader.readAccountDeletionConfig();
 
 type View =

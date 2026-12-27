@@ -4,6 +4,9 @@ import {AlternatesBuilder} from "@/i18n/alternates";
 import {SITE_URL} from "@/config/site";
 import {blogRepository} from "@/domain/blog_repository";
 
+// Written once by the build: the site is exported as static files.
+export const dynamic = "force-static";
+
 const alternatesBuilder = new AlternatesBuilder();
 
 // Per-locale RSS feed at /[locale]/blog/rss.xml (en is prefix-free: /blog/rss.xml).
@@ -70,10 +73,6 @@ ${items}
   </channel>
 </rss>`;
 
-  return new Response(xml, {
-    headers: {
-      "Content-Type": "application/rss+xml; charset=utf-8",
-      "Cache-Control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400",
-    },
-  });
+  // The exported file's headers come from public/_headers.
+  return new Response(xml, {headers: {"Content-Type": "application/rss+xml; charset=utf-8"}});
 }

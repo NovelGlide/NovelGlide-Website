@@ -82,8 +82,8 @@ export class FirebaseClientData {
     ]);
 
     // Staging accepts App Check's debug provider alone. A preview build carries
-    // the registered token (Preview-only Vercel env, behind Vercel's login);
-    // `next dev` without one prints a new token to register. A production
+    // the registered token (a preview-only secret; Cloudflare Access keeps
+    // everyone else off the page); `next dev` without one prints a new token to register. A production
     // build never sets it (account_deletion_config.ts drops the token there).
     if (config.environment === ApiEnvironment.Staging) {
       const token = config.appCheckDebugToken ?? (process.env.NODE_ENV === "development" ? true : undefined);

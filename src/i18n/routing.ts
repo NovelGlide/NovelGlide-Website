@@ -1,5 +1,5 @@
 import {defineRouting} from 'next-intl/routing';
-import {defaultLocale, supportedLocales} from '@/i18n/support_locales';
+import {defaultLocale, supportedLocales} from './support_locales.ts';
 
 // Single source of truth for locale routing. Locales + default locale come
 // from support_locales.ts. `as-needed` keeps the default locale (en) prefix-free
