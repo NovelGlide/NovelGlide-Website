@@ -65,5 +65,5 @@ A. 読書、辞書、同期、デバイスの音声での読み上げは無料�
 
 NovelGlide は以下からダウンロードできます。
 
-- [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone・iPad）
+- [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone・iPad）
 - [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Djisui-epub-reader%26utm_content%3Dja)（Android）

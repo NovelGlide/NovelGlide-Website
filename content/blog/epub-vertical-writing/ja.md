@@ -59,7 +59,7 @@ NovelGlide は本が指定しているページの進行方向（右から左）
 
 ## 使い方
 
-NovelGlide は [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone・iPad）と [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-vertical-writing%26utm_content%3Dja)（Android）から無料でインストールできます。お手持ちの DRM のない縦書きの EPUB を追加して開けば、設定を変えなくても縦書き・右から左で表示されます。
+NovelGlide は [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone・iPad）と [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-vertical-writing%26utm_content%3Dja)（Android）から無料でインストールできます。お手持ちの DRM のない縦書きの EPUB を追加して開けば、設定を変えなくても縦書き・右から左で表示されます。
 
 読み上げや辞書、デバイス間の同期など、ほかの機能については[これ一つで足りる無料EPUBリーダー](/ja/blog/all-in-one-epub-reader)で紹介しています。
 

@@ -69,7 +69,7 @@ App 本身的設定（像佈景主題、字型）是每台裝置各自設定的�
 
 ## 開始使用
 
-NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-google-drive-sync%26utm_content%3Dzh-tw)（Android）免費下載。安裝後到「設定」→「啟用雲端同步」，用 Google 帳戶登入就好。
+NovelGlide 可以在 [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-google-drive-sync%26utm_content%3Dzh-tw)（Android）免費下載。安裝後到「設定」→「啟用雲端同步」，用 Google 帳戶登入就好。
 
 其他功能，像朗讀和查字典，可以看[〈唯一你需要的 EPUB 閱讀器〉](/zh-tw/blog/all-in-one-epub-reader)。
 
