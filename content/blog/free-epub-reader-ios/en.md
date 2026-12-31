@@ -56,4 +56,4 @@ A: Yes. Read-aloud keeps going when the app is in the background or the screen i
 
 **Q: Where do I download it?**
 
-A: iPhone and iPad: [NovelGlide on the App Store](https://apps.apple.com/tw/app/novelglide/id6748090356). Android: [NovelGlide on Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dfree-epub-reader-ios%26utm_content%3Den).
+A: iPhone and iPad: [NovelGlide on the App Store](https://apps.apple.com/app/novelglide/id6748090356). Android: [NovelGlide on Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dfree-epub-reader-ios%26utm_content%3Den).

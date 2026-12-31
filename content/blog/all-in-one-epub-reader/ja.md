@@ -7,7 +7,7 @@ tags: ["getting-started"]
 
 EPUB をよく読む人は、スマホにアプリがいくつも入っていることが多いと思います。本を読むアプリ、通勤中に聴く読み上げアプリ、単語を調べる辞書アプリ、そしてファイルを置くクラウドフォルダ。どれも単体では問題ありませんが、ハイライトはこのアプリ、聴いた位置は別のアプリ、本は別々のデバイスに、とバラバラになりがちです。
 
-NovelGlide は、これをひとつのアプリでできるように私が作っている無料の EPUB リーダーです。本の読み上げ、タップでの辞書引きができ、ライブラリと読書の進み具合を自分の Google Drive にバックアップして、サインインしたデバイスどうしで同期できます。[App Store](https://apps.apple.com/tw/app/novelglide/id6748090356) と [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja) で配信中です。基本機能は無料で、広告もなく、読むだけならアカウント登録も不要です。
+NovelGlide は、これをひとつのアプリでできるように私が作っている無料の EPUB リーダーです。本の読み上げ、タップでの辞書引きができ、ライブラリと読書の進み具合を自分の Google Drive にバックアップして、サインインしたデバイスどうしで同期できます。[App Store](https://apps.apple.com/app/novelglide/id6748090356) と [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja) で配信中です。基本機能は無料で、広告もなく、読むだけならアカウント登録も不要です。
 
 この記事では、読み上げ、辞書、同期、リーダーとしての機能を順に紹介し、それぞれ今できないことも一緒に書いておきます。
 
@@ -55,7 +55,7 @@ NovelGlide は、自分の Google Drive アカウント、つまり自分のス�
 
 ## スマホでもタブレットでも
 
-NovelGlide は [iPhone・iPad](https://apps.apple.com/tw/app/novelglide/id6748090356) と [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja) に対応しています。同期を使えば、スマホで途中まで読んだ本をタブレットで開いても、読書位置やハイライト、ライブラリがそのまま引き継がれます。
+NovelGlide は [iPhone・iPad](https://apps.apple.com/app/novelglide/id6748090356) と [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja) に対応しています。同期を使えば、スマホで途中まで読んだ本をタブレットで開いても、読書位置やハイライト、ライブラリがそのまま引き継がれます。
 
 ## リーダーとしての機能
 
@@ -83,7 +83,7 @@ NovelGlide は電子書籍のカタログ形式である OPDS に対応してい
 
 ## はじめかた
 
-1. [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone・iPad）または [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja)（Android）から NovelGlide を無料でインストールします。
+1. [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone・iPad）または [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dja)（Android）から NovelGlide を無料でインストールします。
 2. お手持ちの DRM のない EPUB を追加します。NovelGlide では本の販売はしていません。
 3. 読み上げボタンで本を聴いたり、中国語や日本語の単語をタップして辞書を引いたりできます。ライブラリのバックアップとデバイス間の同期を使う場合は、Google アカウントでサインインしてください。
 

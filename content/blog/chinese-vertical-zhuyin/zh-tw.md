@@ -44,7 +44,7 @@ EPUB 本身是直書排版的話，NovelGlide 開啟時會自動用直書顯示�
 
 ## 開始使用
 
-NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dchinese-vertical-zhuyin%26utm_content%3Dzh-tw)（Android）免費下載。放進一本直書的正體中文 EPUB，到閱讀設定把「閱讀輔助」開啟、選「台灣注音」，注音就會標在每個字的右邊。
+NovelGlide 可以在 [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dchinese-vertical-zhuyin%26utm_content%3Dzh-tw)（Android）免費下載。放進一本直書的正體中文 EPUB，到閱讀設定把「閱讀輔助」開啟、選「台灣注音」，注音就會標在每個字的右邊。
 
 朗讀、查字典和雲端同步這些功能，可以看[〈唯一你需要的 EPUB 閱讀器〉](/zh-tw/blog/all-in-one-epub-reader)。
 

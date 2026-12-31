@@ -7,7 +7,7 @@ tags: ["getting-started"]
 
 认真读 EPUB 的话，手机里常常会有好几个 App：一个用来读书，一个文字转语音 App 在通勤时听，一个词典 App 用来查生词，再加上一个放文件的云盘。每个单独用都还可以，但标注在这个 App、听到哪里记在另一个 App，书也分散在不同设备上。
 
-NovelGlide 是我开发的免费 EPUB 阅读器，想把这些事放在同一个 App 里：它可以朗读、点一下查生词，也能把书库和阅读进度备份到你自己的 Google Drive，在登录的设备之间同步。目前在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356) 和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn) 都可以下载，基本功能免费、没有广告，阅读也不需要账户。
+NovelGlide 是我开发的免费 EPUB 阅读器，想把这些事放在同一个 App 里：它可以朗读、点一下查生词，也能把书库和阅读进度备份到你自己的 Google Drive，在登录的设备之间同步。目前在 [App Store](https://apps.apple.com/app/novelglide/id6748090356) 和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn) 都可以下载，基本功能免费、没有广告，阅读也不需要账户。
 
 这篇依次介绍朗读、查词、同步和阅读本身，也会把每个功能目前做不到的地方一起写出来。
 
@@ -55,7 +55,7 @@ NovelGlide 把数据备份到你自己的 Google Drive 账户，用的是你自�
 
 ## 手机和平板都能用
 
-NovelGlide 支持 [iPhone 与 iPad](https://apps.apple.com/tw/app/novelglide/id6748090356) 和 [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn)。配合上面的同步，在手机上读到一半，换到平板打开，进度、标注和书库都在。
+NovelGlide 支持 [iPhone 与 iPad](https://apps.apple.com/app/novelglide/id6748090356) 和 [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn)。配合上面的同步，在手机上读到一半，换到平板打开，进度、标注和书库都在。
 
 ## 阅读本身
 
@@ -83,7 +83,7 @@ NovelGlide 支持 OPDS，这是电子书用的在线书目格式。“探索”�
 
 ## 开始使用
 
-1. 从 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）或 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn)（Android）免费安装 NovelGlide。
+1. 从 [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone、iPad）或 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Dzh-cn)（Android）免费安装 NovelGlide。
 2. 添加一本你自己的、没有 DRM 的 EPUB。NovelGlide 不卖书。
 3. 点朗读按钮可以听书，点中文或日文词语可以查词典。想备份书库、跨设备同步的话，用 Google 账户登录就好。
 

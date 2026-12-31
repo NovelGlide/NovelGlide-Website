@@ -40,7 +40,7 @@ tags: ["privacy"]
 
 ## 開始使用
 
-NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-reader-no-subscription%26utm_content%3Dzh-tw)（Android）免費下載，安裝後把自己的 EPUB 放進去就能開始讀。
+NovelGlide 可以在 [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-reader-no-subscription%26utm_content%3Dzh-tw)（Android）免費下載，安裝後把自己的 EPUB 放進去就能開始讀。
 
 朗讀、查字典和跨裝置同步這些功能，可以看[〈唯一你需要的 EPUB 閱讀器〉](/zh-tw/blog/all-in-one-epub-reader)。
 

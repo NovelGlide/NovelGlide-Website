@@ -7,7 +7,7 @@ tags: ["getting-started"]
 
 If you read a lot of EPUBs, you probably have several apps for it: one to read the book, a text-to-speech app for listening on your commute, a dictionary app for looking words up, and a cloud folder for the files. Each one works fine on its own, but your highlights end up in one app, your listening position in another, and your books spread across devices.
 
-NovelGlide is a free EPUB reader I built to put all of this in one app. It reads your books aloud, looks words up when you tap them, and backs up your library and reading progress to your own Google Drive, synced between the devices you sign in on. It's on the [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356) and [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den), and the core features are free, with no ads and no account needed to read.
+NovelGlide is a free EPUB reader I built to put all of this in one app. It reads your books aloud, looks words up when you tap them, and backs up your library and reading progress to your own Google Drive, synced between the devices you sign in on. It's on the [App Store](https://apps.apple.com/app/novelglide/id6748090356) and [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den), and the core features are free, with no ads and no account needed to read.
 
 This post goes through read-aloud, the dictionary, sync, and the reader itself, and notes what each one can't do yet.
 
@@ -55,7 +55,7 @@ If your phone is short on space, you can "Free up local space" once a book is up
 
 ## On your phone and your tablet
 
-NovelGlide runs on [iPhone and iPad](https://apps.apple.com/tw/app/novelglide/id6748090356) and [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den). With sync on, you can read part of a chapter on your phone, open the book on your tablet, and your position, highlights, and library are already there.
+NovelGlide runs on [iPhone and iPad](https://apps.apple.com/app/novelglide/id6748090356) and [Android](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den). With sync on, you can read part of a chapter on your phone, open the book on your tablet, and your position, highlights, and library are already there.
 
 ## The reader itself
 
@@ -83,7 +83,7 @@ NovelGlide doesn't make money from ads, so it has no reason to collect your read
 
 ## Getting started
 
-1. Install NovelGlide for free from the [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356) (iPhone and iPad) or [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den) (Android).
+1. Install NovelGlide for free from the [App Store](https://apps.apple.com/app/novelglide/id6748090356) (iPhone and iPad) or [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dall-in-one-epub-reader%26utm_content%3Den) (Android).
 2. Add an EPUB of your own, without DRM. NovelGlide doesn't sell books.
 3. Tap the read-aloud button to listen, or tap a Chinese or Japanese word to look it up. To back up your library and sync it across devices, sign in with Google.
 

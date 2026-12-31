@@ -48,7 +48,7 @@ NovelGlide 把字典放在閱讀器裡：在書裡點一下那個詞，注音和
 
 ## 開始使用
 
-NovelGlide 可以在 [App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dchinese-learner-epub-dictionary%26utm_content%3Dzh-tw)（Android）免費下載。把自己沒有 DRM 的中文 EPUB 放進去，讀到不會的字詞點一下，第一次會請你下載繁體中文字典，之後就能直接查。
+NovelGlide 可以在 [App Store](https://apps.apple.com/app/novelglide/id6748090356)（iPhone、iPad）和 [Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Dchinese-learner-epub-dictionary%26utm_content%3Dzh-tw)（Android）免費下載。把自己沒有 DRM 的中文 EPUB 放進去，讀到不會的字詞點一下，第一次會請你下載繁體中文字典，之後就能直接查。
 
 字典只是 NovelGlide 的其中一個功能，朗讀、雲端同步這些可以看[〈唯一你需要的 EPUB 閱讀器〉](/zh-tw/blog/all-in-one-epub-reader)。
 

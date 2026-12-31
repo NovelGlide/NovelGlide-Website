@@ -59,7 +59,7 @@ Changes apply right away, so you can adjust them while it reads.
 
 NovelGlide is a free EPUB reader for iOS and Android with no ads. If you'd like to support development, there's an optional one-time tip jar, which doesn't unlock anything.
 
-- **iOS:** [Download on the App Store](https://apps.apple.com/tw/app/novelglide/id6748090356)
+- **iOS:** [Download on the App Store](https://apps.apple.com/app/novelglide/id6748090356)
 - **Android:** [Get it on Google Play](https://play.google.com/store/apps/details?id=com.kai_wu.novelglide&referrer=utm_source%3Dblog%26utm_medium%3Dweb%26utm_campaign%3Depub-text-to-speech-free%26utm_content%3Den)
 
 For the rest of what the reader can do, see [The only EPUB reader you need](/blog/all-in-one-epub-reader).
