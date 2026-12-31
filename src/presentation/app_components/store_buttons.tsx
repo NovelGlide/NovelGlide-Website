@@ -5,7 +5,7 @@ import {FILLED_BUTTON_CLASS} from "@/presentation/app_components/app_styles";
 // pattern (no unreliable UA redirect, no third-party smart-link tracker). Reused
 // on the home hero and the /download page so the URLs live in one place.
 export const APP_STORE_URL =
-  "https://apps.apple.com/tw/app/novelglide/id6748090356";
+  "https://apps.apple.com/app/novelglide/id6748090356";
 export const PLAY_BASE =
   "https://play.google.com/store/apps/details?id=com.kai_wu.novelglide";
 
