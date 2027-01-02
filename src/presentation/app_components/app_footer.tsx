@@ -51,7 +51,7 @@ export default function AppFooter() {
         </a>
       </div>
       <p className="mt-4 text-sm text-on-surface-variant">
-        &copy; 2025~2026 NovelGlide. All rights reserved.
+        &copy; 2025~2027 NovelGlide. All rights reserved.
       </p>
     </footer>
   );
