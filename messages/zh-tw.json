@@ -26,6 +26,10 @@
     "cancel": "取消",
     "close": "關閉"
   },
+  "Social": {
+    "title": "追蹤 NovelGlide",
+    "description": "分享新功能、開發日記和閱讀小技巧。"
+  },
   "Blog": {
     "title": "部落格",
     "empty": "目前還沒有文章，敬請期待。",

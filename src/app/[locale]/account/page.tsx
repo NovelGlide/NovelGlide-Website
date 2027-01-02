@@ -36,7 +36,7 @@ export default async function AccountPage({params}: Props) {
         <h2 className={`mb-6 ${PAGE_TITLE_CLASS}`}>{t("title")}</h2>
         <AccountPanel/>
       </div>
-      <AppFooter/>
+      <AppFooter hasSocialCard={false}/>
     </main>
   );
 }

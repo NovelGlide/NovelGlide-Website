@@ -26,6 +26,10 @@
     "cancel": "キャンセル",
     "close": "閉じる"
   },
+  "Social": {
+    "title": "NovelGlide をフォロー",
+    "description": "新機能、開発日記、読書のヒントをお届けします。"
+  },
   "Blog": {
     "title": "ブログ",
     "empty": "まだ記事がありません。近日公開予定です。",

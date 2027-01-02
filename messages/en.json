@@ -26,6 +26,10 @@
     "cancel": "Cancel",
     "close": "Close"
   },
+  "Social": {
+    "title": "Follow NovelGlide",
+    "description": "New features, development notes and reading tips."
+  },
   "Blog": {
     "title": "Blog",
     "empty": "No posts yet. Check back soon.",
