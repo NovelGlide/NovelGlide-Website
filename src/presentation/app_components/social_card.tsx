@@ -16,7 +16,7 @@ const INSTAGRAM_GRADIENT_ID = "instagram-gradient";
 
 // Also the organization's `sameAs` profiles in the structured data.
 export const SOCIAL_ACCOUNTS: readonly SocialAccount[] = [
-  {name: "YouTube", url: YOUTUBE_URL, icon: FaYoutube, iconFill: "#ff0000"},
+  {name: "YouTube", url: YOUTUBE_URL, icon: FaYoutube, iconFill: "#ff0033"},
   {name: "Instagram", url: INSTAGRAM_URL, icon: FaInstagram, iconFill: `url(#${INSTAGRAM_GRADIENT_ID})`},
   {name: "Threads", url: THREADS_URL, icon: FaThreads, iconFill: "#000000"},
   {name: "Facebook", url: FACEBOOK_URL, icon: FaFacebook, iconFill: "#0866ff"},
