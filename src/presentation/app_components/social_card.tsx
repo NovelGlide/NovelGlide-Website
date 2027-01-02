@@ -1,5 +1,3 @@
-import type {ReactNode} from "react";
-import {FaFacebook, FaThreads, FaYoutube} from "react-icons/fa6";
 import {useTranslations} from "next-intl";
 import Image from "next/image";
 import {FACEBOOK_URL, INSTAGRAM_URL, THREADS_URL, YOUTUBE_URL} from "@/config/site";
@@ -8,33 +6,16 @@ import {CARD_CLASS, LIGHT_BUTTON_CLASS} from "@/presentation/app_components/app_
 interface SocialAccount {
   readonly name: string;
   readonly url: string;
-  // In the platform's own colours.
-  readonly icon: ReactNode;
+  // The platform's own icon, from its brand resources: don't recolour or redraw it.
+  readonly icon: string;
 }
 
 // Also the organization's `sameAs` profiles in the structured data.
 export const SOCIAL_ACCOUNTS: readonly SocialAccount[] = [
-  {
-    name: "YouTube",
-    url: YOUTUBE_URL,
-    icon: <FaYoutube size={18} color="#ff0033" aria-hidden="true"/>,
-  },
-  {
-    name: "Instagram",
-    url: INSTAGRAM_URL,
-    // Instagram's own file: its gradient is a picture, which no SVG fill can match.
-    icon: <Image src="/images/instagram.png" alt="" width={16} height={16} className="mx-px"/>,
-  },
-  {
-    name: "Threads",
-    url: THREADS_URL,
-    icon: <FaThreads size={18} color="#000000" aria-hidden="true"/>,
-  },
-  {
-    name: "Facebook",
-    url: FACEBOOK_URL,
-    icon: <FaFacebook size={18} color="#0866ff" aria-hidden="true"/>,
-  },
+  {name: "YouTube", url: YOUTUBE_URL, icon: "/images/social/youtube.png"},
+  {name: "Instagram", url: INSTAGRAM_URL, icon: "/images/social/instagram.png"},
+  {name: "Threads", url: THREADS_URL, icon: "/images/social/threads.png"},
+  {name: "Facebook", url: FACEBOOK_URL, icon: "/images/social/facebook.png"},
 ];
 
 // The invitation to follow NovelGlide, above the footer's links. The buttons go
@@ -57,7 +38,7 @@ export default function SocialCard() {
                 rel="noopener noreferrer"
                 className={`${LIGHT_BUTTON_CLASS} w-full px-4!`}
               >
-                {account.icon}
+                <Image src={account.icon} alt="" width={18} height={18} sizes="18px"/>
                 {account.name}
               </a>
             </li>
