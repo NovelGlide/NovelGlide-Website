@@ -1,6 +1,7 @@
-import {FACEBOOK_URL, INSTAGRAM_URL, SITE_URL, THREADS_URL} from "@/config/site";
+import {SITE_URL} from "@/config/site";
 import {AlternatesBuilder} from "@/i18n/alternates";
 import {APP_STORE_URL, PLAY_BASE} from "@/presentation/app_components/store_buttons";
+import {SOCIAL_ACCOUNTS} from "@/presentation/app_components/social_card";
 import type {BlogPostMeta} from "@/domain/blog_post";
 
 const alternatesBuilder = new AlternatesBuilder();
@@ -17,7 +18,7 @@ const ORG = {
   name: "NovelGlide",
   url: SITE_URL,
   logo: LOGO_URL,
-  sameAs: [INSTAGRAM_URL, THREADS_URL, FACEBOOK_URL],
+  sameAs: SOCIAL_ACCOUNTS.map((account) => account.url),
 };
 
 export function JsonLd({data}: Readonly<{data: object}>) {

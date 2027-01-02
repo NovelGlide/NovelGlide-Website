@@ -42,7 +42,7 @@ export default async function DeletionStatusPage({params}: Props) {
         <h2 className="mb-6 text-3xl font-bold">{t("title")}</h2>
         <DeletionStatusPanel/>
       </div>
-      <AppFooter/>
+      <AppFooter hasSocialCard={false}/>
     </main>
   );
 }
