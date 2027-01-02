@@ -13,6 +13,10 @@ export const FILLED_BUTTON_CLASS = `${BUTTON_BASE} bg-primary text-on-primary ho
 export const TONAL_BUTTON_CLASS =
   `${BUTTON_BASE} bg-secondary-container text-on-secondary-container hover:bg-surface-container-highest`;
 
+// A secondary action whose icon keeps its own colours, so it sits on white.
+export const LIGHT_BUTTON_CLASS =
+  `${BUTTON_BASE} bg-surface-container-lowest text-on-secondary-container hover:bg-surface-container-low`;
+
 // OutlinedButton.
 export const OUTLINED_BUTTON_CLASS = `${BUTTON_BASE} border border-outline text-primary hover:bg-primary/10`;
 
